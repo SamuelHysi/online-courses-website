@@ -34,8 +34,7 @@ public class UserService {
         Optional<User> user = userRepository.findById(id);
         if (user.isPresent()) {
             User existingUser = user.get();
-            existingUser.setName(userDetails.getName());
-            existingUser.setEmail(userDetails.getEmail());
+            existingUser.setUsername(userDetails.getUsername());
             return userRepository.save(existingUser);
         }
         return null;
