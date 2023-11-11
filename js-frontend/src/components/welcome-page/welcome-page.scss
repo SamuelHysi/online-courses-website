@@ -1,0 +1,102 @@
+.container {
+    max-width: 100%;
+    height: auto;
+    padding-left: 0;
+    color: white;
+}
+
+.container-1 {
+    background-image: url('/public/online-learning.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 12% 15%;
+
+    .first-container {
+        margin-bottom: 40px;
+    }
+
+    .title, 
+    .subtitle,
+    .description,
+    .ceo-container,  
+    .card.ceo-card,
+    .ceo-card .card-body,
+    .watch-demo-btn neta-button {
+        padding-left: 0;
+    }
+
+    .subtitle {
+        font-weight: 600;
+        font-size: 24px;
+    }
+
+    .title {
+        font-size: 48px;
+    }
+
+    .description {
+        font-size: 24px;
+        font-weight: normal;
+    }
+
+    .ceo-container {
+        
+        .ceo-profile-image {
+            width: 48px;
+            height: 48px;
+        }
+
+        .ceo-name, 
+        .ceo-title {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .ceo-name {
+            font-weight: bold;
+        }
+    }
+
+    .message-date {
+        margin-top: 24px;
+
+        .message-date-container {
+            padding-left: 0;
+            .date-icon {
+                font-size: 16px;
+                padding: 3px 0 0 5px;
+            }
+        }
+    }
+
+    .watch-demo-btn {
+        margin-top: 82px;
+
+        .contact-me-btn {
+           padding-right: 10px;
+           padding-bottom: 10px;
+           
+           neta-icon {
+            padding-right: 10px;
+          }
+        }
+    }
+}
+
+.row-cards {
+    margin: 1% 0;
+}
+
+.courses-card {
+    // background: linear-gradient(135deg, white 60%, #e34572 60%);
+    background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
+    border: none;
+    color: #002F53;
+}
+
+.title {
+    color: white;
+    text-align: center;
+    margin-top: 1%;
+    margin-bottom: 0;
+}
