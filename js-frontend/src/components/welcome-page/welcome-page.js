@@ -11,15 +11,6 @@ const WelcomePage = (root) => {
                 </div>
                 <div class="col-xl-7 col-lg-6 col-md-12 col-sm-12">
                     <div class="row">
-                        <img src="" />
-                        <!-- <iframe
-                            class="col-12"
-                            width="1000"
-                            height="564"
-                            src=""
-                            frameborder="0"
-                            allowfullscreen
-                        ></iframe> -->
                     </div>
                 </div>
             </div>

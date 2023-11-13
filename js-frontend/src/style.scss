@@ -1,5 +1,6 @@
 // Import all of Bootstrap's CSS
 @import "bootstrap/scss/bootstrap";
+@import "bootstrap/dist/css/bootstrap.min.css";
 @import '@fortawesome/fontawesome-free/css/fontawesome.css';
 @import '@fortawesome/fontawesome-free/css/regular.css';
 @import '@fortawesome/fontawesome-free/css/solid.css';
@@ -7,6 +8,7 @@
 
 @import "../src/components/nav-bar/nav-bar.scss";
 @import "../src/components/welcome-page/welcome-page.scss";
+@import "../src/components/course/Courses.scss";
 
 body {
     background-color: #002F53;
