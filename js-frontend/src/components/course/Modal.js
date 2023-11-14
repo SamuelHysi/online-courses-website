@@ -1,6 +1,6 @@
 // Modal.js
 
-const createModal = (submitCallback) => {
+const createModal = (submitCallback, initialData = {}) => {
     // Create your modal structure here
     const modal = document.createElement("div");
     modal.innerHTML = `
@@ -33,6 +33,14 @@ const createModal = (submitCallback) => {
       </div>
     `;
   
+// Populate form fields with initial data
+Object.keys(initialData).forEach((key) => {
+    const inputField = form.querySelector(`[name="${key}"]`);
+    if (inputField) {
+      inputField.value = initialData[key];
+    }
+  });
+
     // Attach the modal to the DOM
     document.body.appendChild(modal);
   

@@ -1,4 +1,4 @@
-export const BASE_URL = "http://localhost:8080";
+export const BASE_URL = "http://localhost:8080/api";
 import 'bootstrap';
 import '@fortawesome/fontawesome-free';
 import '@popperjs/core';

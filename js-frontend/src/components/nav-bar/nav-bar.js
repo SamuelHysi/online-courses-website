@@ -10,6 +10,9 @@ const NavBar = (root) => {
          <p class="logo-text">Online Courses</p>
         </a>
 
+        <a class="nav-link" href="#" id="homeLink">Home</a>
+        <a class="nav-link" href="#" id="coursesLink">Courses</a>
+
         <a class="login trigger-btn" id="openModalLink" data-toggle="modal" >
           <p class="login-text">Login</p>
           <i class="fa-regular fa-user"></i>
@@ -47,6 +50,16 @@ const NavBar = (root) => {
   </div>
   `;
   root.appendChild(navBar);
+
+  const homeLink = document.getElementById("homeLink");
+  homeLink.addEventListener("click", (event) => {
+    Router.router(event, "/", root);
+  });
+ 
+  const coursesLink = document.getElementById("coursesLink");
+  coursesLink.addEventListener("click", (event) => {
+    Router.router(event, "/courses", root);
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     const openModalLink = document.getElementById('openModalLink');
