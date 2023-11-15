@@ -3,41 +3,51 @@ package com.project.javawebapp.config;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
-
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
 public class SpringSecurityConfig {
-
     @Autowired
     private UserDetailsServiceImpl userDetailsService;
-
     @Bean
     public static PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests(authorize ->
                         authorize
-                                .requestMatchers("/api/categories/**").hasAuthority("ADMIN")
+                                .requestMatchers("/api/users/**").hasAuthority("ADMIN")
+                                .requestMatchers("/api/roles/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAnyAuthority("USER", "ADMIN")
+                                .requestMatchers(HttpMethod.POST, "/api/courses/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.PUT, "/api/courses/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.DELETE, "/api/courses/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/categories/**").hasAnyAuthority("USER", "ADMIN")
+                                .requestMatchers(HttpMethod.POST, "/api/categories/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.PUT, "/api/categories/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.DELETE, "/api/categories/**").hasAuthority("ADMIN")
                                 .anyRequest().authenticated()
+                ).formLogin(
+                        (form) -> form
+                                .defaultSuccessUrl("/index")
                 )
-                .httpBasic(withDefaults()); // Enable Basic Authentication
-
+                .httpBasic(withDefaults())
+                .exceptionHandling(configurer ->
+                        configurer.accessDeniedPage("/access-denied")
+                )
+                .csrf().disable();
         return http.build();
     }
-
     @Autowired
     public void configure(AuthenticationManagerBuilder auth) throws Exception {
         auth
