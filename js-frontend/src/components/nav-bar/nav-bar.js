@@ -51,32 +51,36 @@ const NavBar = (root) => {
   `;
   root.appendChild(navBar);
 
-  document.getElementById("homeLink").addEventListener("click", function (event) {
-    event.preventDefault();
-    const path = "/";
-    history.pushState({}, "", path);
-    Router.router(path, root);
-  });
+  document
+    .getElementById("homeLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/";
+      history.pushState({}, "", path);
+      Router.router(path, root);
+    });
 
-  document.getElementById("coursesLink").addEventListener("click", function (event) {
-    event.preventDefault();
-    const path = "/courses";
-    history.pushState({}, "", path);
-    Router.router(path, root);
-  });
+  document
+    .getElementById("coursesLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/courses";
+      history.pushState({}, "", path);
+      Router.router(path, root);
+    });
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const openModalLink = document.getElementById("openModalLink");
-
-    openModalLink.addEventListener("click", function () {
+  document
+    .getElementById("openModalLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
       $("#myModal").modal("show");
     });
 
-    // Close modal when the close button is clicked
-    const closeButton = document.querySelector("#myModal .close");
-    closeButton.addEventListener("click", function () {
-      $("#myModal").modal("hide");
-    });
+  // Close modal when the close button is clicked
+  const closeButton = document.querySelector("#myModal .close");
+  closeButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    $("#myModal").modal("hide");
   });
 };
 
