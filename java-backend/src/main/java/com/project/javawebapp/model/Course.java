@@ -19,10 +19,10 @@ public class Course {
 
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
-    private CourseCategory category;
+    private Category category;
 
     @Column(nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private LocalDateTime date;
+    private LocalDateTime createdAt;
 
     public Long getId() {
         return id;
@@ -48,19 +48,19 @@ public class Course {
         this.content = content;
     }
 
-    public CourseCategory getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(CourseCategory category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
-    public LocalDateTime getDate() {
-        return date;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setDate(LocalDateTime date) {
-        this.date = date;
+    public void setCreatedAt(LocalDateTime date) {
+        this.createdAt = date;
     }
 }

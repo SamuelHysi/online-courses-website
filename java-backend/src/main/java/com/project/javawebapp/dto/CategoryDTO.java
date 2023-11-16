@@ -1,17 +1,12 @@
-package com.project.javawebapp.model;
+package com.project.javawebapp.dto;
 
-import jakarta.persistence.*;
-
-@Entity
-@Table(name = "CourseCategory")
-public class CourseCategory {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+public class CategoryDTO {
     private Long id;
-
-    @Column(nullable = false)
     private String name;
 
+
+    public CategoryDTO() {
+    }
 
     public Long getId() {
         return id;
@@ -28,4 +23,6 @@ public class CourseCategory {
     public void setName(String name) {
         this.name = name;
     }
+
+
 }

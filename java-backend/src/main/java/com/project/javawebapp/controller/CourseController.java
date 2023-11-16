@@ -1,48 +1,57 @@
 package com.project.javawebapp.controller;
 
-import com.project.javawebapp.model.Course;
-import com.project.javawebapp.service.CourseService;
+import com.project.javawebapp.dto.CourseDTO;
+import com.project.javawebapp.exception.CourseServiceException;
+import com.project.javawebapp.service.ICourseService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/courses")
 public class CourseController {
 
     @Autowired
-    private CourseService courseService;
+    private ICourseService courseService;
 
     @PostMapping
-    public Course createCourse(@RequestBody Course course) {
-        return courseService.createCourse(course);
+    public ResponseEntity<CourseDTO> createCourse(@RequestBody CourseDTO courseDTO) {
+        CourseDTO createdCourse = courseService.createCourse(courseDTO);
+        return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public List<Course> getAllCourses() {
-        return courseService.getAllCourses();
+    public ResponseEntity<List<CourseDTO>> getAllCourses() {
+        List<CourseDTO> courses = courseService.getAllCourses();
+        return new ResponseEntity<>(courses, HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
-    public Optional<Course> getCourseById(@PathVariable Long id) {
-        return courseService.getCourseById(id);
+    @GetMapping("/{courseId}")
+    public ResponseEntity<CourseDTO> getCourseById(@PathVariable Long courseId) {
+        try {
+            CourseDTO courseDTO = courseService.getCourseById(courseId);
+            return new ResponseEntity<>(courseDTO, HttpStatus.OK);
+        } catch (CourseServiceException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
-    @PutMapping("/{id}")
-    public Course updateCourse(@PathVariable Long id, @RequestBody Course courseDetails) {
-        return courseService.updateCourse(id, courseDetails);
+    @PutMapping("/{courseId}")
+    public ResponseEntity<CourseDTO> updateCourse(@PathVariable Long courseId, @RequestBody CourseDTO courseDTO) {
+        try {
+            CourseDTO updatedCourse = courseService.updateCourse(courseId, courseDTO);
+            return new ResponseEntity<>(updatedCourse, HttpStatus.OK);
+        } catch (CourseServiceException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
     }
 
-    @DeleteMapping
-    public String deleteAllCourses() {
-        courseService.deleteAllCourses();
-        return "All courses have been deleted successfully.";
-    }
-
-    @DeleteMapping("/{id}")
-    public void deleteCourse(@PathVariable Long id) {
-        courseService.deleteCourse(id);
+    @DeleteMapping("/{courseId}")
+    public ResponseEntity<Void> deleteCourse(@PathVariable Long courseId) {
+        courseService.deleteCourse(courseId);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

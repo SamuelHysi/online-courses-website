@@ -20,13 +20,20 @@ public class User {
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
-
     public Long getId() {
         return id;
     }
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
     }
 
     public String getUsername() {
@@ -44,13 +51,4 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
 }
-

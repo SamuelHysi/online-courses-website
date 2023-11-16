@@ -1,53 +1,103 @@
 package com.project.javawebapp.service;
 
+import com.project.javawebapp.dto.CourseDTO;
+import com.project.javawebapp.exception.CourseServiceException;
+import com.project.javawebapp.mapper.AppMapper;
+import com.project.javawebapp.model.Category;
 import com.project.javawebapp.model.Course;
+import com.project.javawebapp.repository.CategoryRepository;
 import com.project.javawebapp.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
-public class CourseService {
+public class CourseService implements ICourseService {
+    private final CourseRepository courseRepository;
+    private final CategoryRepository categoryRepository;
+    private final AppMapper appMapper;
+
     @Autowired
-    private CourseRepository courseRepository;
+    public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, AppMapper appMapper) {
+        this.courseRepository = courseRepository;
+        this.categoryRepository = categoryRepository;
+        this.appMapper = appMapper;
+    }
 
-    public Course createCourse(Course course) {
-        if (course.getCategory() == null) {
-            course.setCategory(null);
+    @Override
+    public CourseDTO getCourseById(Long courseId) throws CourseServiceException {
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new CourseServiceException("Course not found with id: " + courseId));
+
+        return appMapper.courseToCourseDTO(course);
+    }
+
+    @Override
+    public List<CourseDTO> getAllCourses() {
+        List<Course> courses = courseRepository.findAll();
+        return appMapper.courseListToCourseDTOList(courses);
+    }
+
+    @Override
+    public List<CourseDTO> getCoursesByCategory(Long categoryId) throws CourseServiceException {
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new CourseServiceException("Category not found with id: " + categoryId));
+
+        List<Course> courses = courseRepository.findByCategory(category);
+        return appMapper.courseListToCourseDTOList(courses);
+    }
+
+    @Override
+    public CourseDTO createCourse(CourseDTO courseDTO) {
+        Category category = categoryRepository.findByName(courseDTO.getCategory().getName()).orElse(null);
+
+
+        if (category == null) {
+            category = appMapper.categoryDTOToCategory(courseDTO.getCategory());
+            category = categoryRepository.save(category);
         }
-        course.setDate(LocalDateTime.now());
-        return courseRepository.save(course);
-    }
 
-    public List<Course> getAllCourses(){
-        return courseRepository.findAll();
-    }
+        Course course = appMapper.courseDTOToCourse(courseDTO);
+        course.setCategory(category);
 
-    public Optional<Course> getCourseById(Long id){
-        return courseRepository.findById(id);
-    }
-
-    public Course updateCourse(Long id, Course courseDetails) {
-        Optional<Course> course = courseRepository.findById(id);
-
-        if (course.isPresent()) {
-            Course existingCourse = course.get();
-            existingCourse.setTitle(courseDetails.getTitle());
-            existingCourse.setContent(courseDetails.getContent());
-            existingCourse.setCategory(courseDetails.getCategory());
-            existingCourse.setDate(courseDetails.getDate());
-            return courseRepository.save(existingCourse);
+        if (course.getCreatedAt() == null) {
+            course.setCreatedAt(LocalDateTime.now());
         }
-        return null;
-    }
-    public void deleteAllCourses() {
-        courseRepository.deleteAll();
+
+        Course savedCourse = courseRepository.save(course);
+
+        return appMapper.courseToCourseDTO(savedCourse);
     }
 
-    public void deleteCourse(Long id) {
-        courseRepository.deleteById(id);
+    @Override
+    public CourseDTO updateCourse(Long courseId, CourseDTO updatedCourseDTO) throws CourseServiceException {
+        Course existingCourse = courseRepository.findById(courseId)
+                .orElseThrow(() -> new CourseServiceException("Course not found with id: " + courseId));
+
+        existingCourse.setTitle(updatedCourseDTO.getTitle());
+        existingCourse.setContent(updatedCourseDTO.getContent());
+
+        if (updatedCourseDTO.getCategory() != null && updatedCourseDTO.getCategory().getName() != null) {
+
+            Category category = categoryRepository.findByName(updatedCourseDTO.getCategory().getName())
+                    .orElseGet(() -> {
+                        Category newCategory = new Category();
+                        newCategory.setName(updatedCourseDTO.getCategory().getName());
+                        return categoryRepository.save(newCategory);
+                    });
+
+            existingCourse.setCategory(category);
+        }
+
+        courseRepository.save(existingCourse);
+        return appMapper.courseToCourseDTO(existingCourse);
+    }
+
+
+    @Override
+    public void deleteCourse(Long courseId) {
+        courseRepository.deleteById(courseId);
     }
 }

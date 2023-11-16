@@ -1,9 +1,9 @@
 package com.project.javawebapp;
 
-import com.project.javawebapp.service.CourseCategoryPopulatorService;
-import com.project.javawebapp.service.CoursePopulatorService;
-import com.project.javawebapp.service.RolePopulatorService;
-import com.project.javawebapp.service.UserPopulatorService;
+import com.project.javawebapp.seeder.CategoryPopulatorService;
+import com.project.javawebapp.seeder.CoursePopulatorService;
+import com.project.javawebapp.seeder.RolePopulatorService;
+import com.project.javawebapp.seeder.UserPopulatorService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -13,14 +13,14 @@ public class JavaWebAppApplication implements CommandLineRunner {
 
     private final RolePopulatorService rolePopulatorService;
     private final UserPopulatorService userPopulatorService;
-    private final CourseCategoryPopulatorService courseCategoryPopulatorService;
+    private final CategoryPopulatorService categoryPopulatorService;
     private final CoursePopulatorService coursePopulatorService;
 
 
-    public JavaWebAppApplication(RolePopulatorService rolePopulatorService,UserPopulatorService userPopulatorService,CourseCategoryPopulatorService courseCategoryPopulatorService,CoursePopulatorService coursePopulatorService) {
+    public JavaWebAppApplication(RolePopulatorService rolePopulatorService, UserPopulatorService userPopulatorService, CategoryPopulatorService categoryPopulatorService, CoursePopulatorService coursePopulatorService) {
         this.rolePopulatorService = rolePopulatorService;
         this.userPopulatorService = userPopulatorService;
-        this.courseCategoryPopulatorService=courseCategoryPopulatorService;
+        this.categoryPopulatorService = categoryPopulatorService;
         this.coursePopulatorService=coursePopulatorService;
     }
 
@@ -32,8 +32,7 @@ public class JavaWebAppApplication implements CommandLineRunner {
     public void run(String... args) {
         rolePopulatorService.populateRoles();
         userPopulatorService.populateUsers();
-        courseCategoryPopulatorService.populateRoles();
+        categoryPopulatorService.populateRoles();
         coursePopulatorService.populateUsers();
     }
-
 }
