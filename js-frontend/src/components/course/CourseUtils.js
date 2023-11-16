@@ -1,6 +1,6 @@
 // CourseUtils.js
 
-import createModal from "./Modal";
+import createModal from "./CreateModal";
 
 const openEditModal = (id, title, category, content, submitCallback) => {
   const formData = {
