@@ -1,17 +1,16 @@
-package com.project.javawebapp.model;
+package com.project.javawebapp.models;
 
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Role")
-public class Role {
+@Table(name = "Categories")
+public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
     private String name;
-
 
     public Long getId() {
         return id;
