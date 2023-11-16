@@ -1,7 +1,7 @@
 import CoursesWrapper from "./components/course/CoursesWrapper";
+import NavBar from "./components/nav-bar/nav-bar";
 import WelcomePage from "./components/welcome-page/welcome-page";
- 
-// router.js
+
 const Router = (function () {
   const routes = [
     {
@@ -13,34 +13,38 @@ const Router = (function () {
       data: CoursesWrapper,
     },
   ];
- 
-  function router(event, path, root) {
-    event.preventDefault();
-    history.pushState({}, "newUrl", path);
-    updateContent(root);
-  }
- 
-  function updateContent(root) {
-    let route = routes.find((route) => route.path == window.location.pathname);
- 
+
+  let root;
+
+  function router(path) {
+    const route = routes.find((route) => route.path === path);
+
     if (route) {
+      root.innerHTML = "";
+      NavBar(root);
       route.data(root);
     } else {
       root.innerHTML = "<h1>Page Not Found</h1>";
     }
   }
- 
-  window.addEventListener("popstate", function () {
-    updateContent(root);
-  });
- 
-  window.addEventListener("DOMContentLoaded", function () {
-    updateContent(root);
-  });
- 
+
+  function handlePopstate() {
+    const path = window.location.pathname;
+    router(path);
+  }
+
   return {
+    init: function (appRoot) {
+      root = appRoot;
+      window.addEventListener("DOMContentLoaded", function () {
+        NavBar(root);
+        handlePopstate();
+      });
+
+      window.addEventListener("popstate", handlePopstate);
+    },
     router,
   };
 })();
- 
+
 export default Router;

@@ -1,53 +1,27 @@
-import $ from 'jquery';
-import 'bootstrap';
+import { fetchCourseById, updateCourse } from '../../services/coursesService';
 
+const handleEditCourse = async (idOfCard, editTitle, editCategory, editContent) => {
+  try {
+    // Fetch the existing course
+    const existingCourse = await fetchCourseById(idOfCard);
 
-import { deleteCourse } from '../../services/coursesService';
+    // Update the course fields
+    existingCourse.title = editTitle;
+    existingCourse.category = editCategory; // Update this with the correct value
+    existingCourse.content = editContent; // Update other fields as needed
 
-const deleteModal = (id) => {
-    const deleteModal = document.createElement("div");
-    deleteModal.innerHTML = `
-    <div class="modal delete-modal" id="deleteConfirmationModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-            <h5 class="modal-title">Confirm Deletion</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-            </div>
-            <div class="modal-body">
-            <p>Are you sure you want to delete this course?</p>
-            </div>
-            <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" id="close-btn" data-dismiss="delete-modal">Cancel</button>
-            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
-            </div>
-        </div>
-        </div>
-    </div>
-    `;
-  
-  
-    // Attach the modal to the DOM
-    // document.body.appendChild(deleteModal);
-    $('#deleteConfirmationModal').modal('show');
-  
+    // Update the course in the database
+    await updateCourse(idOfCard, existingCourse);
 
-    const deleteModalBtn = document.getElementById('confirmDeleteBtn');
-    deleteModalBtn.addEventListener('click', function () {
-        deleteCourse(id);
-       $('#deleteConfirmationModal').modal('hide');
-     });
-  
+    // Additional logic for updating the card on the webpage if needed
 
-     // Close modal when the close button is clicked
-     const closeButton = document.getElementById('close-btn');
-     closeButton.addEventListener('click', function () {
-       $('#deleteConfirmationModal').modal('hide');
-     });
-    return deleteModal;
-  };
-  
-  export default deleteModal;
-  
+    // Close the edit modal
+    const editModal = document.getElementById('editModal-' + idOfCard);
+    const bootstrapEditModal = new bootstrap.Modal(editModal);
+    bootstrapEditModal.hide();
+  } catch (error) {
+    console.error("Error updating course:", error.message);
+  }
+};
+
+export default handleEditCourse;

@@ -1,7 +1,7 @@
 import $ from 'jquery';
 import 'bootstrap';
 import '@popperjs/core';
-import { deleteCourse } from '../../services/coursesService';
+import { deleteCourse, updateCourse } from '../../services/coursesService';
 
 const CourseCard = (id, title, category, date, content) => {
   const card = document.createElement("div");
@@ -17,7 +17,7 @@ const CourseCard = (id, title, category, date, content) => {
       <div class="flex-grow-1 ms-3">
         <p class="course-category text-end">${category.name}</p>
         <div class="d-flex justify-content-end custom-btn">
-          <a><i class="fa-solid fa-pen-to-square edit-icon"></i></a>
+          <a id="edit-icon" data-bs-toggle="modal" data-bs-target="#editModal-${id}"><i class="fa-solid fa-pen-to-square" ></i></a>
           <a id="delete-icon" data-bs-toggle="modal" data-bs-target="#confirmationModal-${id}"><i class="fa-solid fa-trash-can"></i></a>
         </div>
       </div>
@@ -25,7 +25,7 @@ const CourseCard = (id, title, category, date, content) => {
   </div>
 </div>
 
-<!-- Confirmation Modal -->
+<!-- Deletion Modal -->
 <div class="modal fade" id="confirmationModal-${id}" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -43,6 +43,39 @@ const CourseCard = (id, title, category, date, content) => {
     </div>
   </div>
 </div>
+
+
+<!-- Edit Modal -->
+    <div class="modal fade" id="editModal-${id}" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editModalLabel">Edit Course</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editForm-${id}">
+              <div class="mb-3">
+                <label for="editTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="editTitle" value="${title}">
+              </div>
+              <div class="mb-3">
+                <label for="editCategory" class="form-label">Category</label>
+                <input type="text" class="form-control" id="editCategory" value="${category.name}">
+              </div>
+              <div class="mb-3">
+                <label for="editContent" class="form-label">Content</label>
+                <textarea class="form-control" id="editContent">${content}</textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="saveChanges(${id})">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
   `;
 
 window.confirmDelete = async (idOfCard) => {
@@ -60,6 +93,40 @@ window.confirmDelete = async (idOfCard) => {
     bootstrapModal.hide();
   } catch (error) {
     console.error("Error deleting course:", error.message);
+  }
+};
+
+
+window.saveChanges = async (idOfCard) => {
+  try {
+    const editTitle = document.getElementById('editTitle').value;
+    const editCategory = document.getElementById('editCategory').value;
+    const editContent = document.getElementById('editContent').value;
+
+    // Update the course in the database
+    await updateCourse(idOfCard, {
+      title: editTitle,
+      category: {
+        name: editCategory
+      },
+      content: editContent
+    });
+
+    // Update the card on the webpage
+    const cardTitle = document.querySelector(`#card-${idOfCard} h3`);
+    const cardCategory = document.querySelector(`#card-${idOfCard} .course-category`);
+    const cardContent = document.querySelector(`#card-${idOfCard} p`);
+
+    cardTitle.textContent = editTitle;
+    cardCategory.textContent = editCategory;
+    cardContent.textContent = editContent;
+
+    // Hide the edit modal
+    const editModal = document.getElementById('editModal-' + idOfCard);
+    const bootstrapEditModal = new bootstrap.Modal(editModal);
+    bootstrapEditModal.hide();
+  } catch (error) {
+    console.error("Error updating course:", error.message);
   }
 };
 

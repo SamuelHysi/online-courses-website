@@ -1,4 +1,4 @@
-
+import Router from "../../router";
 
 const NavBar = (root) => {
   const navBar = document.createElement("nav");
@@ -10,8 +10,8 @@ const NavBar = (root) => {
          <p class="logo-text">Online Courses</p>
         </a>
 
-        <a class="nav-link" href="#" id="homeLink">Home</a>
-        <a class="nav-link" href="#" id="coursesLink">Courses</a>
+        <a class="nav-link" href="/" id="homeLink">Home</a>
+        <a class="nav-link" href="/courses" id="coursesLink">Courses</a>
 
         <a class="login trigger-btn" id="openModalLink" data-toggle="modal" >
           <p class="login-text">Login</p>
@@ -51,28 +51,36 @@ const NavBar = (root) => {
   `;
   root.appendChild(navBar);
 
-  const homeLink = document.getElementById("homeLink");
-  homeLink.addEventListener("click", (event) => {
-    Router.router(event, "/", root);
-  });
- 
-  const coursesLink = document.getElementById("coursesLink");
-  coursesLink.addEventListener("click", (event) => {
-    Router.router(event, "/courses", root);
-  });
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const openModalLink = document.getElementById('openModalLink');
-  
-    openModalLink.addEventListener('click', function () {
-      $('#myModal').modal('show');
+  document
+    .getElementById("homeLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/";
+      history.pushState({}, "", path);
+      Router.router(path, root);
     });
 
-     // Close modal when the close button is clicked
-    const closeButton = document.querySelector('#myModal .close');
-    closeButton.addEventListener('click', function () {
-      $('#myModal').modal('hide');
+  document
+    .getElementById("coursesLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/courses";
+      history.pushState({}, "", path);
+      Router.router(path, root);
     });
+
+  document
+    .getElementById("openModalLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      $("#myModal").modal("show");
+    });
+
+  // Close modal when the close button is clicked
+  const closeButton = document.querySelector("#myModal .close");
+  closeButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    $("#myModal").modal("hide");
   });
 };
 

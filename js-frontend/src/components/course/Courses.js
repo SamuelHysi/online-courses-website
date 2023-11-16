@@ -1,6 +1,5 @@
 import CourseCard from "./CourseCard";
-import { getCourses } from '../../services/coursesService';
-
+import { getCourses } from "../../services/coursesService";
 
 const Courses = async () => {
 
@@ -16,6 +15,7 @@ const Courses = async () => {
   }
   
   return fetchData();
+
 };
 
 export default Courses;
