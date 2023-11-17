@@ -1,4 +1,4 @@
-package com.project.javawebapp.service;
+package com.project.javawebapp.seeder;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
