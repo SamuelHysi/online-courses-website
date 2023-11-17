@@ -105,11 +105,13 @@ window.saveChanges = async (idOfCard) => {
 
     // Update the course in the database
     await updateCourse(idOfCard, {
+      
       title: editTitle,
       category: {
         name: editCategory
       },
-      content: editContent
+      content: editContent,
+      date: new Date().toISOString()
     });
 
     // Update the card on the webpage

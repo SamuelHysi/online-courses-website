@@ -10,11 +10,9 @@ const addNewCourse = async (formData, modalInstance) => {
 
   // Create a new course object
   const newCourse = {
-    id: null, // Assuming unique ID based on timestamp
     title,
     content,
     category: {
-      id: null,
       name: category
     },
     date: new Date().toISOString()
@@ -55,18 +53,6 @@ const addNewCourse = async (formData, modalInstance) => {
   } catch (error) {
     console.error('Error creating course:', error.message);
   }
-
-
-  // // Add an event listener to the edit icon in the new card
-  // const editIcon = newCardContainer.querySelector(".edit-icon");
-  // editIcon.addEventListener("click", () => {
-  //   openEditModal(newCourse.id, newCourse.title, newCourse.category.name, newCourse.content, (editedFormData) => {
-  //     // Handle the submission of edited data
-  //     // You may want to update the existing card with the edited information
-  //     // For simplicity, let's just log the edited data for now
-  //     console.log("Edited Data (wrapper):", editedFormData);
-  //   });
-  // });
 
   // Close the modal after adding a new course
   $('#create-modal').modal('hide');
