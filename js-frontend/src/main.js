@@ -1,7 +1,8 @@
 export const BASE_URL = "http://localhost:8080/api";
-import "bootstrap";
-import "@fortawesome/fontawesome-free";
-import "@popperjs/core";
+import $ from 'jquery';
+import 'bootstrap';
+import '@fortawesome/fontawesome-free';
+import '@popperjs/core';
 import "./style.scss";
 
 import Router from "./router";

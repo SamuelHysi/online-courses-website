@@ -41,11 +41,15 @@ const updateCourse = async (id, courseData) => {
 const deleteCourse = async (id) => {
   const response = await fetch(`${BASE_URL}/courses/${id}`, {
     method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
 
   if (!response.ok) {
     throw new Error(`Failed to delete the course with ID ${id}`);
   }
+  console.log(`Course with ID ${id} deleted successfully.`);
 };
 
 export { getCourses, createCourse, updateCourse, deleteCourse };

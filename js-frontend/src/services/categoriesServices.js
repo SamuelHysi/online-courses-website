@@ -24,17 +24,4 @@ const createCategory = async (categoryData) => {
   return response.json();
 };
 
-const getOrCreateCategory = async (categoryData) => {
-  const categories = await getAllCategories();
-  const existingCategory = categories.find(
-    (category) => category.name.toLowerCase() === categoryData.name.toLowerCase()
-  );
-
-  if (existingCategory) {
-    return existingCategory;
-  } else {
-    return createCategory(categoryData);
-  }
-};
-
-export { getAllCategories, createCategory, getOrCreateCategory };
+export { getAllCategories, createCategory };
