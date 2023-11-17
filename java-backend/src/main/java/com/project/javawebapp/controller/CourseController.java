@@ -1,7 +1,9 @@
 package com.project.javawebapp.controller;
 
 import com.project.javawebapp.dto.CourseDTO;
+import com.project.javawebapp.dto.CourseFilterDTO;
 import com.project.javawebapp.exception.CourseServiceException;
+import com.project.javawebapp.model.Category;
 import com.project.javawebapp.service.ICourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -53,5 +55,19 @@ public class CourseController {
     public ResponseEntity<Void> deleteCourse(@PathVariable Long courseId) {
         courseService.deleteCourse(courseId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<CourseFilterDTO>> searchCourses(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String categoryName
+    ) {
+        List<CourseFilterDTO> foundCourses = courseService.searchCourses(title, categoryName);
+
+        if (foundCourses.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.ok(foundCourses);
+        }
     }
 }

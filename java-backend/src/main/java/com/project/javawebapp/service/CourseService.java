@@ -1,6 +1,7 @@
 package com.project.javawebapp.service;
 
 import com.project.javawebapp.dto.CourseDTO;
+import com.project.javawebapp.dto.CourseFilterDTO;
 import com.project.javawebapp.exception.CourseServiceException;
 import com.project.javawebapp.mapper.AppMapper;
 import com.project.javawebapp.model.Category;
@@ -99,5 +100,11 @@ public class CourseService implements ICourseService {
     @Override
     public void deleteCourse(Long courseId) {
         courseRepository.deleteById(courseId);
+    }
+
+    @Override
+    public List<CourseFilterDTO> searchCourses(String title, String categoryName) {
+        List<Course> courses = courseRepository.getCoursesByTitleAndCategory(title, categoryName);
+        return appMapper.courseListToFilterDTOList(courses);
     }
 }
