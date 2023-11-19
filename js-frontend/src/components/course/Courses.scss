@@ -1,5 +1,5 @@
 .custom-card-body{
-    background: linear-gradient(135deg, #d0e4d9 60%, #ff5a97 60%);
+    background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
     margin-bottom: 20px;
 }
 
@@ -10,7 +10,7 @@
 }
 
 .course-category {
-    color: #e4ded0;
+    color: #000000;
 }
 
 .fa-solid  {
@@ -35,4 +35,29 @@
     font-size: 30px;
     margin-bottom: 20px; 
     margin-top: 20px;
+  }
+  
+  .btn-success {
+    width: 110px;
+    border: 0 solid;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
+    outline: 1px solid;
+    outline-color: rgba(255, 255, 255, .5);
+    outline-offset: 0px;
+    text-shadow: none;
+    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
+    margin-bottom: 15px;
+  } 
+  
+  .btn-success:hover {
+    border: 1px solid;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, .5), 0 0 20px rgba(255, 255, 255, .2);
+    outline-color: rgba(255, 255, 255, 0);
+    outline-offset: 15px;
+    text-shadow: 1px 1px 2px #427388; 
+  }
+
+  .buttonPlacement {
+    display: flex;
+    justify-content: end;
   }
