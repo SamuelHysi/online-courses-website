@@ -2,6 +2,7 @@ import $ from 'jquery';
 import 'bootstrap';
 import '@popperjs/core';
 import { deleteCourse, updateCourse } from '../../services/coursesService';
+// import DeleteModal from './DeleteModal';
 
 const CourseCard = (id, title, category, content) => {
   const card = document.createElement("div");

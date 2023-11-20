@@ -2,8 +2,6 @@ import createModal from "./CreateModal";
 import Courses from "./Courses";
 import CourseCard from "./CourseCard";
 import { createCourse } from '../../services/coursesService';
-// import { createCategory, getAllCategories } from '../../services/categoriesServices';
-
 
 const addNewCourse = async (formData, modalInstance) => {
   const { title, category, content } = formData;

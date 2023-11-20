@@ -4,7 +4,7 @@ const NavBar = (root) => {
   const navBar = document.createElement("nav");
   navBar.innerHTML = `
   <div>
-    <nav class="navbar navbar-light">
+     <nav class="navbar navbar-light"> 
         <a class="navbar-brand" href="#">
           <img src="../../../public/online-course_symbol.png" width="30" height="30" class="d-inline-block align-top logo" alt="">
          <p class="logo-text">Online Courses</p>
