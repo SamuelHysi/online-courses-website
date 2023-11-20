@@ -1,4 +1,5 @@
 import { BASE_URL } from "../main";
+import CourseCard from "../components/course/CourseCard";
 
 const getCourses = async () => {
   const response = await fetch(`${BASE_URL}/courses`);
@@ -8,15 +9,15 @@ const getCourses = async () => {
 
 const createCourse = async (courseData) => {
   const response = await fetch(`${BASE_URL}/courses`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(courseData),
   });
 
   if (!response.ok) {
-    throw new Error('Failed to create a new course');
+    throw new Error("Failed to create a new course");
   }
 
   return response.json();
@@ -24,9 +25,9 @@ const createCourse = async (courseData) => {
 
 const updateCourse = async (id, courseData) => {
   const response = await fetch(`${BASE_URL}/courses/${id}`, {
-    method: 'PUT',
+    method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(courseData),
   });
@@ -40,9 +41,9 @@ const updateCourse = async (id, courseData) => {
 
 const deleteCourse = async (id) => {
   const response = await fetch(`${BASE_URL}/courses/${id}`, {
-    method: 'DELETE',
+    method: "DELETE",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -52,4 +53,35 @@ const deleteCourse = async (id) => {
   console.log(`Course with ID ${id} deleted successfully.`);
 };
 
-export { getCourses, createCourse, updateCourse, deleteCourse };
+const filterCourses = async (title, category) => {
+  try {
+    const response = await fetch(
+      `http://localhost:8080/api/courses/search?title=${title}&categoryName=${category}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+
+    const courses = await response.json();
+    return courses.map(({ id, title, category, date, content }) =>
+      CourseCard(id, title, category, date, content)
+    );
+  } catch (error) {
+    console.error("There was a problem with the fetch operation:", error);
+    return null;
+  }
+};
+
+const displayCourses = async () => {
+  try {
+    const fetchedCourses = await filterCourses("web", " ");
+    console.log(fetchedCourses);
+  } catch (error) {
+    console.error("Error fetching courses:", error);
+  }
+};
+
+// displayCourses();
+
+export { getCourses, createCourse, updateCourse, deleteCourse, filterCourses };

@@ -1,38 +1,64 @@
-.custom-card-body{
-    background: linear-gradient(135deg, #d0e4d9 60%, #ff5a97 60%);
-    margin-bottom: 20px;
+.custom-card-body {
+  background: linear-gradient(135deg, #d0e4d9 60%, #ff5a97 60%);
+  margin-bottom: 20px;
 }
 
 .flex-grow-1 {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .course-category {
-    color: #e4ded0;
+  color: #e4ded0;
 }
 
-.fa-solid  {
-    cursor: pointer;
+.fa-solid {
+  cursor: pointer;
 }
 .fa-trash-can {
-    margin-left: 15px;
+  margin-left: 15px;
 }
 
 .row {
-    margin-right: 0;
+  margin-right: 0;
 }
 
 .card:hover {
-    transform: scale(1.05); 
-  }
+  transform: scale(1.05);
+}
 
-  .listCoursesTitle {
-    display: flex;
-    justify-content: center;
-    color: #ede5e5; 
-    font-size: 30px;
-    margin-bottom: 20px; 
-    margin-top: 20px;
-  }
+.listCoursesTitle,
+.searchCoursesTitle {
+  display: flex;
+  justify-content: center;
+  color: #ede5e5;
+  font-size: 30px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchLabel {
+  color: white;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.searchBar {
+  margin-right: 10px;
+}
+
+.searchBtn {
+  padding: 8px 12px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

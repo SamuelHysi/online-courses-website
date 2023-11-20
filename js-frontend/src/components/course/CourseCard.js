@@ -1,7 +1,7 @@
-import $ from 'jquery';
-import 'bootstrap';
-import '@popperjs/core';
-import { deleteCourse, updateCourse } from '../../services/coursesService';
+import $ from "jquery";
+import "bootstrap";
+import "@popperjs/core";
+import { deleteCourse, updateCourse } from "../../services/coursesService";
 
 const CourseCard = (id, title, category, date, content) => {
   const card = document.createElement("div");
@@ -78,59 +78,61 @@ const CourseCard = (id, title, category, date, content) => {
     </div>
   `;
 
-window.confirmDelete = async (idOfCard) => {
-  try {
-    console.log('iddddd', idOfCard)
-    await deleteCourse(idOfCard); // api call
+  window.confirmDelete = async (idOfCard) => {
+    try {
+      console.log("iddddd", idOfCard);
+      await deleteCourse(idOfCard); // api call
 
-    const cardToRemove = document.getElementById("card-"+idOfCard);
-    cardToRemove.remove();
+      const cardToRemove = document.getElementById("card-" + idOfCard);
+      cardToRemove.remove();
 
-    // const modalId = '#confirmationModal-' + idOfCard;
-    // $(modalId).modal('hide');
-    const confirmationModal = document.getElementById('confirmationModal-' + idOfCard);
-    const bootstrapModal = new bootstrap.Modal(confirmationModal);
-    bootstrapModal.hide();
-  } catch (error) {
-    console.error("Error deleting course:", error.message);
-  }
-};
+      // const modalId = '#confirmationModal-' + idOfCard;
+      // $(modalId).modal('hide');
+      const confirmationModal = document.getElementById(
+        "confirmationModal-" + idOfCard
+      );
+      const bootstrapModal = new bootstrap.Modal(confirmationModal);
+      bootstrapModal.hide();
+    } catch (error) {
+      console.error("Error deleting course:", error.message);
+    }
+  };
 
+  window.saveChanges = async (idOfCard) => {
+    try {
+      const editTitle = document.getElementById("editTitle").value;
+      const editCategory = document.getElementById("editCategory").value;
+      const editContent = document.getElementById("editContent").value;
 
-window.saveChanges = async (idOfCard) => {
-  try {
-    const editTitle = document.getElementById('editTitle').value;
-    const editCategory = document.getElementById('editCategory').value;
-    const editContent = document.getElementById('editContent').value;
+      // Update the course in the database
+      await updateCourse(idOfCard, {
+        title: editTitle,
+        category: {
+          name: editCategory,
+        },
+        content: editContent,
+        date: new Date().toISOString(),
+      });
 
-    // Update the course in the database
-    await updateCourse(idOfCard, {
-      
-      title: editTitle,
-      category: {
-        name: editCategory
-      },
-      content: editContent,
-      date: new Date().toISOString()
-    });
+      // Update the card on the webpage
+      const cardTitle = document.querySelector(`#card-${idOfCard} h3`);
+      const cardCategory = document.querySelector(
+        `#card-${idOfCard} .course-category`
+      );
+      const cardContent = document.querySelector(`#card-${idOfCard} p`);
 
-    // Update the card on the webpage
-    const cardTitle = document.querySelector(`#card-${idOfCard} h3`);
-    const cardCategory = document.querySelector(`#card-${idOfCard} .course-category`);
-    const cardContent = document.querySelector(`#card-${idOfCard} p`);
+      cardTitle.textContent = editTitle;
+      cardCategory.textContent = editCategory;
+      cardContent.textContent = editContent;
 
-    cardTitle.textContent = editTitle;
-    cardCategory.textContent = editCategory;
-    cardContent.textContent = editContent;
-
-    // Hide the edit modal
-    const editModal = document.getElementById('editModal-' + idOfCard);
-    const bootstrapEditModal = new bootstrap.Modal(editModal);
-    bootstrapEditModal.hide();
-  } catch (error) {
-    console.error("Error updating course:", error.message);
-  }
-};
+      // Hide the edit modal
+      const editModal = document.getElementById("editModal-" + idOfCard);
+      const bootstrapEditModal = new bootstrap.Modal(editModal);
+      bootstrapEditModal.hide();
+    } catch (error) {
+      console.error("Error updating course:", error.message);
+    }
+  };
 
   return card;
 };
