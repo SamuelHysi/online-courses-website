@@ -1,63 +1,131 @@
-.custom-card-body{
-    background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
-    margin-bottom: 20px;
+.custom-card-body {
+  background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
+  margin-bottom: 20px;
 }
 
 .flex-grow-1 {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .course-category {
-    color: #000000;
+  color: #000000;
 }
 
-.fa-solid  {
-    cursor: pointer;
+.fa-solid {
+  cursor: pointer;
 }
+
 .fa-trash-can {
-    margin-left: 15px;
+  margin-left: 15px;
 }
 
 .row {
-    margin-right: 0;
+  margin-right: 0;
 }
 
 .card:hover {
-    transform: scale(1.05); 
+  transform: scale(1.05);
+}
+
+.listCoursesTitle {
+  display: flex;
+  justify-content: center;
+  color: #ede5e5;
+  font-size: 30px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.btn-success {
+  width: 110px;
+  border: 0 solid;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
+  outline: 1px solid;
+  outline-color: rgba(255, 255, 255, .5);
+  outline-offset: 0px;
+  text-shadow: none;
+  transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
+  margin-bottom: 15px;
+}
+
+.btn-success:hover {
+  border: 1px solid;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, .5), 0 0 20px rgba(255, 255, 255, .2);
+  outline-color: rgba(255, 255, 255, 0);
+  outline-offset: 15px;
+  text-shadow: 1px 1px 2px #427388;
+}
+
+.buttonPlacement {
+  display: flex;
+  justify-content: end;
+}
+
+.row-cards-community {
+  margin-top: 20px;
+}
+
+.card-community {
+  border: none;
+  box-shadow: 5px 5px 25px black;
+  margin-bottom: 20px;
+  background-color: #000000;
+  color: white;
+  margin-left: 20px;
+}
+
+.card-img-student {
+  border-radius: 50%; /* Make the image circular */
+  max-width: 100%;
+  height: auto;
+}
+
+.card-body {
+  text-align: center;
+}
+
+/* Styles for the subtitle */
+.listCoursesSubtitle {
+  text-align: center;
+  color: white;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.row-students {
+  margin-top: 20px;
+  background-color: #6a8692ad;
+  margin-bottom: 50px;
+}
+
+.row-mission {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: url('../../../public/universal-image.webp') center/cover;
+}
+
+.row-mission .overlay-text {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+}
+
+// Responsive styles
+@media screen and (max-width: 768px) {
+  .buttonPlacement {
+    justify-content: center; // Adjust as needed for small screens
   }
 
   .listCoursesTitle {
-    display: flex;
-    justify-content: center;
-    color: #ede5e5; 
-    font-size: 30px;
-    margin-bottom: 20px; 
-    margin-top: 20px;
-  }
-  
-  .btn-success {
-    width: 110px;
-    border: 0 solid;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
-    outline: 1px solid;
-    outline-color: rgba(255, 255, 255, .5);
-    outline-offset: 0px;
-    text-shadow: none;
-    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    margin-bottom: 15px;
-  } 
-  
-  .btn-success:hover {
-    border: 1px solid;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, .5), 0 0 20px rgba(255, 255, 255, .2);
-    outline-color: rgba(255, 255, 255, 0);
-    outline-offset: 15px;
-    text-shadow: 1px 1px 2px #427388; 
+    font-size: 24px; // Adjust font size for smaller screens
   }
 
-  .buttonPlacement {
-    display: flex;
-    justify-content: end;
+  .btn-success {
+    width: 80px; // Adjust button width for smaller screens
   }
+}

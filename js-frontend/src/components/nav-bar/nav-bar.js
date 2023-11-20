@@ -1,4 +1,5 @@
 import Router from "../../router";
+import LoginModal from "../modal/LoginModal";
 
 const NavBar = (root) => {
   const navBar = document.createElement("nav");
@@ -7,7 +8,7 @@ const NavBar = (root) => {
      <nav class="navbar navbar-light"> 
         <a class="navbar-brand" href="#">
           <img src="../../../public/online-course_symbol.png" width="30" height="30" class="d-inline-block align-top logo" alt="">
-         <p class="logo-text">Online Courses</p>
+         <p class="logo-text">Universal Courses</p>
         </a>
 
         <a class="nav-link" href="/" id="homeLink">Home</a>
@@ -19,37 +20,11 @@ const NavBar = (root) => {
         </a>
       </nav>
     </div>
-    <div id="myModal" class="modal fade">
-    <div class="modal-dialog modal-login">
-      <div class="modal-content">
-        <div class="modal-header">				
-          <h4 class="modal-title">Login</h4>
-                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-        </div>
-        <div class="modal-body">
-          <form action="/examples/actions/confirmation.php" method="post">
-            <div class="form-group">
-              <div class="input-group">
-                <span class="input-group-addon"><i class="fa fa-user"></i></span>
-                <input type="text" class="form-control" name="username" placeholder="Username" required="required">
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-group">
-                <span class="input-group-addon"><i class="fa fa-lock"></i></span>
-                <input type="text" class="form-control" name="password" placeholder="Password" required="required">
-              </div>
-            </div>
-            <div class="form-group btn-group">
-              <button type="submit" class="btn btn-primary btn-block btn-lg">Login</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
   `;
+
   root.appendChild(navBar);
+
+  document.body.appendChild(LoginModal());
 
   document
     .getElementById("homeLink")
@@ -73,14 +48,14 @@ const NavBar = (root) => {
     .getElementById("openModalLink")
     .addEventListener("click", function (event) {
       event.preventDefault();
-      $("#myModal").modal("show");
+      $("#loginModal").modal("show");
     });
 
   // Close modal when the close button is clicked
-  const closeButton = document.querySelector("#myModal .close");
+  const closeButton = document.querySelector("#loginModal .close");
   closeButton.addEventListener("click", function (event) {
     event.preventDefault();
-    $("#myModal").modal("hide");
+    $("#loginModal").modal("hide");
   });
 };
 
