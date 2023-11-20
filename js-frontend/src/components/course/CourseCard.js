@@ -2,8 +2,9 @@ import $ from "jquery";
 import "bootstrap";
 import "@popperjs/core";
 import { deleteCourse, updateCourse } from "../../services/coursesService";
+// import DeleteModal from './DeleteModal';
 
-const CourseCard = (id, title, category, date, content) => {
+const CourseCard = (id, title, category, content) => {
   const card = document.createElement("div");
 
   card.innerHTML = `
@@ -57,15 +58,15 @@ const CourseCard = (id, title, category, date, content) => {
             <form id="editForm-${id}">
               <div class="mb-3">
                 <label for="editTitle" class="form-label">Title</label>
-                <input type="text" class="form-control" id="editTitle" value="${title}">
+                <input type="text" class="form-control" id="editTitle" value="${title}" name="title-${id}">
               </div>
               <div class="mb-3">
                 <label for="editCategory" class="form-label">Category</label>
-                <input type="text" class="form-control" id="editCategory" value="${category.name}">
+                <input type="text" class="form-control" id="editCategory" value="${category.name}" name="category-${id}">
               </div>
               <div class="mb-3">
                 <label for="editContent" class="form-label">Content</label>
-                <textarea class="form-control" id="editContent">${content}</textarea>
+                <textarea class="form-control" id="editContent" name="content-${id}">${content}</textarea>
               </div>
             </form>
           </div>
@@ -98,32 +99,43 @@ const CourseCard = (id, title, category, date, content) => {
     }
   };
 
+  const getFormData = (idOfCard) => {
+    const form = document.getElementById(`editForm-${idOfCard}`);
+    const formData = new FormData(form);
+    const data = {};
+
+    formData.forEach((value, key) => {
+      data[key] = value;
+    });
+
+    return data;
+  };
+
   window.saveChanges = async (idOfCard) => {
+    console.log("edit id", idOfCard);
     try {
-      const editTitle = document.getElementById("editTitle").value;
-      const editCategory = document.getElementById("editCategory").value;
-      const editContent = document.getElementById("editContent").value;
+      console.log("edit obj", getFormData(idOfCard));
+      let formData = getFormData(idOfCard);
+      let editObject = {
+        title: formData[`title-${idOfCard}`],
+        content: formData[`content-${idOfCard}`],
+        category: {
+          name: formData[`category-${idOfCard}`],
+        },
+      };
 
       // Update the course in the database
-      await updateCourse(idOfCard, {
-        title: editTitle,
-        category: {
-          name: editCategory,
-        },
-        content: editContent,
-        date: new Date().toISOString(),
-      });
+      await updateCourse(idOfCard, editObject);
 
-      // Update the card on the webpage
       const cardTitle = document.querySelector(`#card-${idOfCard} h3`);
       const cardCategory = document.querySelector(
         `#card-${idOfCard} .course-category`
       );
       const cardContent = document.querySelector(`#card-${idOfCard} p`);
 
-      cardTitle.textContent = editTitle;
-      cardCategory.textContent = editCategory;
-      cardContent.textContent = editContent;
+      cardTitle.textContent = editObject.title;
+      cardCategory.textContent = editObject.category.name;
+      cardContent.textContent = editObject.content;
 
       // Hide the edit modal
       const editModal = document.getElementById("editModal-" + idOfCard);

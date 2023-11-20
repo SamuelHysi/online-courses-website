@@ -1,27 +1,50 @@
-import { fetchCourseById, updateCourse } from '../../services/coursesService';
+import { deleteCourse } from '../../services/coursesService';
+import 'bootstrap';
+import '@popperjs/core';
 
-const handleEditCourse = async (idOfCard, editTitle, editCategory, editContent) => {
-  try {
-    // Fetch the existing course
-    const existingCourse = await fetchCourseById(idOfCard);
+const DeleteModal = (id) => {
+  const modalId = `confirmationModal-${id}`;
+  const modal = document.createElement("div");
+  modal.innerHTML = `
+  <!-- Deletion Modal -->
+  <div class="modal fade" id="modalId" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmationModalLabel">Confirmation</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete this item?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" onclick="confirmDelete(${id})">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  `;
 
-    // Update the course fields
-    existingCourse.title = editTitle;
-    existingCourse.category = editCategory; // Update this with the correct value
-    existingCourse.content = editContent; // Update other fields as needed
+  window.confirmDelete = async (idOfCard) => {
+    try {
+      console.log('iddddd', idOfCard)
+      await deleteCourse(idOfCard); // api call
+  
+      const cardToRemove = document.getElementById("card-"+idOfCard);
+      cardToRemove.remove();
+  
+      // const modalId = '#confirmationModal-' + idOfCard;
+      // $(modalId).modal('hide');
+      const confirmationModal = document.getElementById(modalId);
+      const bootstrapModal = new bootstrap.Modal(confirmationModal);
+      bootstrapModal.hide();
+    } catch (error) {
+      console.error("Error deleting course:", error.message);
+    }
+  };
 
-    // Update the course in the database
-    await updateCourse(idOfCard, existingCourse);
-
-    // Additional logic for updating the card on the webpage if needed
-
-    // Close the edit modal
-    const editModal = document.getElementById('editModal-' + idOfCard);
-    const bootstrapEditModal = new bootstrap.Modal(editModal);
-    bootstrapEditModal.hide();
-  } catch (error) {
-    console.error("Error updating course:", error.message);
-  }
+  return { modal, modalId };
 };
 
-export default handleEditCourse;
+export default DeleteModal;
