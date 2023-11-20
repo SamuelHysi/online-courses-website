@@ -22,7 +22,7 @@ const WelcomePage = (root) => {
     <div class="row">
         <div class="col-12">
         <div class="row row-cards">
-                        <div class="col-4 ceo-container">
+                        <div class="col-4 card-container">
                             <div class="card courses-card">
                                 <div class="card-body">
                                     <div class="d-flex ">
@@ -34,7 +34,7 @@ const WelcomePage = (root) => {
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4 ceo-container">
+                        <div class="col-4 card-container">
                             <div class="card courses-card">
                                 <div class="card-body">
                                     <div class="d-flex ">
@@ -46,7 +46,7 @@ const WelcomePage = (root) => {
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4 ceo-container">
+                        <div class="col-4 card-container">
                             <div class="card courses-card">
                                 <div class="card-body">
                                     <div class="d-flex ">
@@ -59,7 +59,6 @@ const WelcomePage = (root) => {
                             </div>
                         </div>
                     </div>
-        
         </div>
     </div>
 </div>
