@@ -56,7 +56,7 @@ const deleteCourse = async (id) => {
 const filterCourses = async (title, category) => {
   try {
     const response = await fetch(
-      `http://localhost:8080/api/courses/search?title=${title}&categoryName=${category}`
+      `${BASE_URL}/courses/search?title=${title}&categoryName=${category}`
     );
 
     if (!response.ok) {
