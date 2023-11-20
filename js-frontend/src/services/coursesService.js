@@ -2,7 +2,11 @@ import { BASE_URL } from "../main";
 import CourseCard from "../components/course/CourseCard";
 
 const getCourses = async () => {
-  const response = await fetch(`${BASE_URL}/courses`);
+  const response = await fetch(`${BASE_URL}/courses`, {
+    method: "GET",
+    credentials: "include",
+    "Content-Type": "application/json",
+  });
   const courses = await response.json();
   return courses;
 };
@@ -10,6 +14,7 @@ const getCourses = async () => {
 const createCourse = async (courseData) => {
   const response = await fetch(`${BASE_URL}/courses`, {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
@@ -26,6 +31,7 @@ const createCourse = async (courseData) => {
 const updateCourse = async (id, courseData) => {
   const response = await fetch(`${BASE_URL}/courses/${id}`, {
     method: "PUT",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
@@ -42,6 +48,7 @@ const updateCourse = async (id, courseData) => {
 const deleteCourse = async (id) => {
   const response = await fetch(`${BASE_URL}/courses/${id}`, {
     method: "DELETE",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },

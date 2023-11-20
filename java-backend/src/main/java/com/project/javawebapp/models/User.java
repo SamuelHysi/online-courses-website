@@ -27,4 +27,16 @@ public class User {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getUsername() {
+        return username;
+    }
 }

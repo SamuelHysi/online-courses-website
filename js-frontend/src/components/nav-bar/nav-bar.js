@@ -1,5 +1,6 @@
 import Router from "../../router";
 import LoginModal from "../modal/LoginModal";
+import { handleLogin } from "../../services/userService";
 
 const NavBar = (root) => {
   const navBar = document.createElement("nav");
@@ -56,6 +57,18 @@ const NavBar = (root) => {
   closeButton.addEventListener("click", function (event) {
     event.preventDefault();
     $("#loginModal").modal("hide");
+  });
+
+  const loginForm = document.getElementById("loginForm");
+
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    console.log(username);
+
+    handleLogin(username, password);
   });
 };
 
