@@ -50,22 +50,24 @@ const CoursesWrapper = async (root) => {
   const coursePage = document.createElement("div");
   coursePage.innerHTML = `
     <div class="row">
+     
+      <div class="searchContainer">
+      
+      <div class="searchInputContainer">
+      <h3 class="searchCoursesTitle">Search Courses</h3>
+      <label for="titleSearchBar" class="searchLabel">Title:</label>
+      <input type="text" class="searchBar" id="titleSearchBar">
+      <label for="categorySearchBar" class="searchLabel">Category:</label>
+      <input type="text" class="searchBar" id="categorySearchBar">
+      <button id="searchBtn" class="searchBtn">Search</button>
+      </div>
+      </div>
+      
       <h3 class="listCoursesTitle">List of courses</h3>
       <div class="buttonPlacement">
       <button type="button" class="btn btn-success" id="addCourseBtn">Add Course</button>
       </div>
-    </div>
-
-    <div class="row">
-      <h3 class="searchCoursesTitle">Search Courses</h3>
-    </div>
-
-    <div class="searchContainer">
-    <label for="titleSearchBar" class="searchLabel">Title:</label>
-    <input type="text" class="searchBar" id="titleSearchBar">
-    <label for="categorySearchBar" class="searchLabel">Category:</label>
-    <input type="text" class="searchBar" id="categorySearchBar">
-    <button id="searchBtn" class="searchBtn">Search</button>
+    
     </div>
 
     <div class="row">
