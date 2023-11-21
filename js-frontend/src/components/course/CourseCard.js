@@ -84,9 +84,14 @@ const CourseCard = (id, title, category, content, createdAt) => {
 
   // Function to format createdAt date
 function formatCreatedAt(createdAt) {
-  const date = new Date(createdAt);
+  if (createdAt) {
+    const date = new Date(createdAt);
+  console.log("date", date);
+  console.log("createdAt", createdAt);
   const options = { day: 'numeric', hour: 'numeric', minute: 'numeric' };
   return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
+  
 }
 
   DeleteModal();
