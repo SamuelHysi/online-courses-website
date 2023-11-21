@@ -43,18 +43,13 @@
   display: flex;
   align-items: center;
   flex-direction: row;
-  width: 80%;
+  width: 100%;
   margin: 0 auto;
-}
-
-.searchInputContainer {
-  display: flex;
-  align-items: center;
-  margin: 0 auto;
+  // row-gap: 50px;
+  justify-content: center;
 }
 
 .searchCoursesTitle {
-  // align-self: center;
   margin-right: 50px;
 }
 
@@ -169,6 +164,10 @@
 .buttonPlacement {
   display: flex;
   justify-content: center;
+}
+
+.goBackButtonContainer {
+  margin-right: 200px;
 }
 
 // Responsive styles
