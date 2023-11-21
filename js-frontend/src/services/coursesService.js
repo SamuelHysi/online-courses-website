@@ -63,7 +63,14 @@ const deleteCourse = async (id) => {
 const filterCourses = async (title, category) => {
   try {
     const response = await fetch(
-      `${BASE_URL}/courses/search?title=${title}&categoryName=${category}`
+      `${BASE_URL}/courses/search?title=${title}&categoryName=${category}`,
+      {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
     );
 
     if (!response.ok) {
@@ -79,16 +86,5 @@ const filterCourses = async (title, category) => {
     return null;
   }
 };
-
-const displayCourses = async () => {
-  try {
-    const fetchedCourses = await filterCourses("web", " ");
-    console.log(fetchedCourses);
-  } catch (error) {
-    console.error("Error fetching courses:", error);
-  }
-};
-
-// displayCourses();
 
 export { getCourses, createCourse, updateCourse, deleteCourse, filterCourses };
