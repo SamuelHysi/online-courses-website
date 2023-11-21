@@ -33,14 +33,10 @@ export const handleLogin = async (username, password) => {
     console.log("Response status:", response.status);
 
     if (response.ok) {
-      try {
-        const data = await response.json();
-        const sessionId = data.sessionId;
-        console.log("Session ID:", sessionId);
-        document.cookie = `JSESSIONID=${sessionId}`;
-      } catch (jsonError) {
-        console.error("Failed to parse JSON:", jsonError);
-      }
+      const data = await response.json();
+      const sessionId = data.sessionId;
+      console.log("Session ID:", sessionId);
+      document.cookie = `JSESSIONID=${sessionId}`;
     } else {
       console.error("Login failed:", await response.text());
     }

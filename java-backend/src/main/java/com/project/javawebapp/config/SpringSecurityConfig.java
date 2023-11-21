@@ -12,11 +12,11 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
@@ -25,9 +25,20 @@ public class SpringSecurityConfig {
     private UserDetailsServiceImpl userDetailsService;
 
     @Bean
+    public CustomAuthenticationFilter customAuthenticationFilter() {
+        return new CustomAuthenticationFilter(userDetailsService);
+    }
+
+    @Bean
     public static PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+    @Bean
+    public AccessDeniedHandler accessDeniedHandler() {
+        return new CustomAccessDeniedHandler();
+    }
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -38,7 +49,7 @@ public class SpringSecurityConfig {
                                 .requestMatchers("/api/logout/**").permitAll()
                                 .requestMatchers("/api/users/**").hasAuthority("ADMIN")
                                 .requestMatchers("/api/roles/**").hasAuthority("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAnyAuthority("USER", "ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.PUT, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/courses/**").hasAuthority("ADMIN")
@@ -47,28 +58,30 @@ public class SpringSecurityConfig {
                                 .requestMatchers(HttpMethod.PUT, "/api/categories/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/categories/**").hasAuthority("ADMIN")
                                 .anyRequest().authenticated()
-                )
-                .httpBasic(withDefaults())
-                // .exceptionHandling(configurer ->
-                //    configurer.accessDeniedPage("/access-denied")
-                // )
-                .csrf().disable();
+                ).addFilterBefore(customAuthenticationFilter(), AnonymousAuthenticationFilter.class)
+                .exceptionHandling().accessDeniedHandler(accessDeniedHandler())
+                .and()
+                .csrf().disable()
+                .sessionManagement().maximumSessions(1);
         return http.build();
     }
+
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
+
     @Autowired
     public void configure(AuthenticationManagerBuilder auth) throws Exception {
         auth
                 .userDetailsService(userDetailsService)
                 .passwordEncoder(passwordEncoder());
     }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.addAllowedOrigin("http://localhost:5174");
+        configuration.addAllowedOrigin("http://localhost:5173");
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
         configuration.setAllowCredentials(true);
