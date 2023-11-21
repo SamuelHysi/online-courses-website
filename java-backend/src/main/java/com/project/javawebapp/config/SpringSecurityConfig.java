@@ -49,7 +49,7 @@ public class SpringSecurityConfig {
                                 .requestMatchers("/api/logout/**").permitAll()
                                 .requestMatchers("/api/users/**").hasAuthority("ADMIN")
                                 .requestMatchers("/api/roles/**").hasAuthority("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAuthority("ADMIN")
+                                .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAnyAuthority("USER", "ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.PUT, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/courses/**").hasAuthority("ADMIN")

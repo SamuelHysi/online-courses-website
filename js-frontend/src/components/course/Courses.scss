@@ -152,23 +152,45 @@
   margin-bottom: 50px;
 }
 
-.row-mission {
-  position: relative;
-  width: 100%;
-  height: 400px;
-  background: url("../../../public/universal-image.webp") center/cover;
+.titleAndcontent {
+  text-align: left;
 }
 
-.row-mission .overlay-text {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  color: white;
+.created-at {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.text-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 
 .buttonPlacement {
   display: flex;
   justify-content: center;
+}
+
+.footer {
+
+  background-color: #0000003d;
+    border: 1px solid #ffffff4d;
+    margin-bottom: 20px;
+
+  .social-icons {
+    margin-top: 10px;
+
+    a {
+      text-decoration: none; 
+      margin-right: 15px;   
+      color: #86b7fe;
+      
+      &:hover {
+        color: #0066cc;      // Set the hover color (change to your preferred hover color)
+      }           
+    }
+  }
 }
 
 // Responsive styles

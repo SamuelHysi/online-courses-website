@@ -35,8 +35,11 @@ export const handleLogin = async (username, password) => {
     if (response.ok) {
       const data = await response.json();
       const sessionId = data.sessionId;
+      localStorage.setItem('userSession', JSON.stringify(sessionId));
+      console.log("localstorage", localStorage.setItem('userSession', JSON.stringify(sessionId)));
       console.log("Session ID:", sessionId);
       document.cookie = `JSESSIONID=${sessionId}`;
+      location.reload();
     } else {
       console.error("Login failed:", await response.text());
     }

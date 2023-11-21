@@ -25,6 +25,14 @@ const NavBar = (root) => {
 
   root.appendChild(navBar);
 
+  const coursesLink = document.getElementById("coursesLink");
+  const storedObject = JSON.parse(localStorage.getItem('userSession'));
+  if (!storedObject) {
+    coursesLink.style.display = 'none';
+  } else {
+    coursesLink.style.display = 'block';
+  }
+
   document.body.appendChild(LoginModal());
 
   document

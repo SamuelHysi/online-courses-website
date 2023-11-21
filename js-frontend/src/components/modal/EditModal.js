@@ -41,10 +41,7 @@ const UpdateModal = () => {
           cardCategory.textContent = editObject.category.name;
           cardContent.textContent = editObject.content;
       
-          // Hide the edit modal
-          const editModal = document.getElementById('editModal-' + idOfCard);
-          const bootstrapEditModal = new bootstrap.Modal(editModal);
-          bootstrapEditModal.hide();
+          location.reload();
         } catch (error) {
           console.error("Error updating course:", error.message);
         }
