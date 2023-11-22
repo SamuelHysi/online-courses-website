@@ -1,6 +1,5 @@
 import "bootstrap";
 import "@popperjs/core";
-import { handleLogin } from "../../services/userService";
 
 const LoginModal = () => {
   const modal = document.createElement("div");
@@ -38,7 +37,5 @@ const LoginModal = () => {
 
   return modal;
 };
-
-
 
 export default LoginModal;

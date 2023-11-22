@@ -1,20 +1,6 @@
 console.log("Script loaded");
 import { BASE_URL } from "../main";
 
-const Users = async (root) => {
-  try {
-    const response = await fetch(`${BASE_URL}/users`, {
-      method: "GET",
-      credentials: "include",
-    });
-
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-  } catch (error) {
-    console.error("Error fetching users:", error);
-  }
-};
 export const handleLogin = async (username, password) => {
   try {
     console.log(username);
@@ -35,9 +21,7 @@ export const handleLogin = async (username, password) => {
     if (response.ok) {
       const data = await response.json();
       const sessionId = data.sessionId;
-      localStorage.setItem('userSession', JSON.stringify(sessionId));
-      console.log("localstorage", localStorage.setItem('userSession', JSON.stringify(sessionId)));
-      console.log("Session ID:", sessionId);
+      localStorage.setItem("userSession", JSON.stringify(sessionId));
       document.cookie = `JSESSIONID=${sessionId}`;
       location.reload();
     } else {
@@ -48,4 +32,23 @@ export const handleLogin = async (username, password) => {
   }
 };
 
-export default Users;
+export const handleLogout = async () => {
+  try {
+    const response = await fetch(`${BASE_URL}/logout`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (response.ok) {
+      document.cookie =
+        "JSESSIONID=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      localStorage.removeItem("userSession");
+    } else {
+      console.error("Logout failed:", await response.text());
+    }
+  } catch (error) {
+    console.error("Logout failed:", error);
+  }
+};
