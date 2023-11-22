@@ -63,6 +63,14 @@ const WelcomePage = (root) => {
     </div>
 </div>
 
+<!-- Overlay div -->
+      <div class="universalImg">
+        <div class="overlay-text">
+          <p>As a mission-driven organization, we're relentlessly pursuing our vision of a world where every learner can access education to unlock their potential, without the barriers of cost or location.</p>
+        </div>
+      
+      </div>
+
 <div class="row row-students">
   <h3 class="listCoursesTitle">From the Universal Course Community</h3>
   <h5 class="listCoursesSubtitle">50+ million people have already joined our Online Course</h5>

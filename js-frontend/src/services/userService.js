@@ -25,6 +25,7 @@ export const handleLogin = async (username, password) => {
       console.log(data);
 
       localStorage.setItem("userSession", JSON.stringify(sessionId));
+      localStorage.setItem("roleOfUser", JSON.stringify(userRole));
       console.log(
         "localstorage",
         localStorage.setItem("userSession", JSON.stringify(sessionId))

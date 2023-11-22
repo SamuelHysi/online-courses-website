@@ -19,11 +19,11 @@ public class UserPopulatorService {
         String encodedPasswordUser = passwordEncoder.encode("password");
         String encodedPasswordAdmin = passwordEncoder.encode("password1");
 
-        entityManager.createNativeQuery("INSERT INTO users (username, password, role_id) VALUES ('John Doe', ?, (SELECT id FROM role WHERE name = 'USER'))")
+        entityManager.createNativeQuery("INSERT INTO users (username, password, role_id) VALUES ('Harry Potter', ?, (SELECT id FROM role WHERE name = 'USER'))")
                 .setParameter(1, encodedPasswordUser)
                 .executeUpdate();
 
-        entityManager.createNativeQuery("INSERT INTO users (username, password, role_id) VALUES ('Jane Smith', ?, (SELECT id FROM role WHERE name = 'ADMIN'))")
+        entityManager.createNativeQuery("INSERT INTO users (username, password, role_id) VALUES ('William Shakespeare', ?, (SELECT id FROM role WHERE name = 'ADMIN'))")
                 .setParameter(1, encodedPasswordAdmin)
                 .executeUpdate();
     }

@@ -42,6 +42,8 @@ const addNewCourse = async (formData, modalInstance) => {
   }
 };
 
+const userRoles = JSON.parse(localStorage.getItem("roleOfUser"));
+
 const CoursesWrapper = async (root) => {
   // API: Get the list of courses
   const courses = await Courses();
@@ -65,7 +67,9 @@ const CoursesWrapper = async (root) => {
   </div>
   <h3 class="listCoursesTitle">List of courses</h3>
   <div class="buttonPlacement">
-    <button type="button" class="btn btn-success" id="addCourseBtn">Add Course</button>
+    <button type="button" class="btn btn-success" id="addCourseBtn" style="display: ${
+      userRoles !== "ADMIN" ? "none" : "block"
+    }">Add Course</button>
   </div>
 </div>
 <div class="row">
@@ -78,6 +82,18 @@ const CoursesWrapper = async (root) => {
   </div>
 </div>
   `;
+
+  // Attach the click event to the document (or a closer parent element)
+  document.addEventListener("click", function (event) {
+    // Check if the clicked element is the "searchBtn" button
+    if (event.target && event.target.id === "searchBtn") {
+      // Get the go-back-btn element
+      const goBackBtn = document.getElementById("go-back-btn");
+
+      // Set its display style to block
+      goBackBtn.style.display = "block";
+    }
+  });
 
   // DOM: Append the course page to the root element
   root.appendChild(coursePage);

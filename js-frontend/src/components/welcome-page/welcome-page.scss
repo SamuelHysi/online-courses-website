@@ -4,6 +4,23 @@
     padding-left: 0;
     color: white;
   }
+
+  .universalImg {
+    background-image: url(../../../public/universalCourse.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 600px;
+    width: 100%;
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+
+  .overlay-text {
+    color: white;
+    font-size: 40px;
+    text-align: center;
+    padding: 115px;
+  }
   
   .container-1 {
     background-image: url('/public/online-learning.png');
@@ -69,6 +86,8 @@
     margin-top: 1%;
     margin-bottom: 0;
   }
+
+  
   
   // Responsive styles for cards
   @media screen and (max-width: 768px) {

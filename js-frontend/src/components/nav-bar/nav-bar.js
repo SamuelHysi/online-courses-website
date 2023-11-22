@@ -21,15 +21,13 @@ const NavBar = (root) => {
         <a class="login trigger-btn" id="openModalLink" data-toggle="modal" style="display: ${
           !storedObject ? "block" : "none"
         }">
-          <p class="login-text">Login</p>
-          <i class="fa-regular fa-user"></i>
+          <p class="login-text">Login <i class="fa-regular fa-user"></i></p>
         </a>
 
         <a class="logout trigger-btn" id="openModal" data-toggle="modal" style="display: ${
           storedObject ? "block" : "none"
         }">
-          <p class="logout-text">Logout</p>
-          <i class="fa-regular fa-user"></i>
+          <p class="logout-text">Logout <i class="fa-regular fa-user"></i></p>
         </a>
       </nav>
     </div>

@@ -4,6 +4,9 @@ import "@popperjs/core";
 import DeleteModal from "../modal/DeleteModal";
 import UpdateModal from "../modal/EditModal";
 
+const userRoles = JSON.parse(localStorage.getItem("roleOfUser"));
+
+
 const CourseCard = (
   id,
   title,
@@ -15,6 +18,13 @@ const CourseCard = (
 ) => {
   const card = document.createElement("div");
 
+  function truncateContent (text, maxLength) {
+    if (text.length > maxLength) {
+      return text.substring(0, maxLength) + "...";
+    }
+    return text;
+  }
+
   card.innerHTML = `
   <div class="card courses-card custom-card-body" id="card-${id}">
   <div class="card-body">
@@ -22,7 +32,7 @@ const CourseCard = (
       <div class="flex-shrink text-card">
       <div clas="titleAndcontent">
         <h3>${title}</h3>
-        <p>${content}</p>
+        <p>${truncateContent(content, 15)}</p>
       </div>
         <p class="created-at">Created Date: ${formatCreatedAt(createdAt)}</p>
         <p class="updated-at">Updated Date: ${formatUpdatedAt(updatedAt)}</p>
@@ -31,8 +41,12 @@ const CourseCard = (
       <div class="flex-grow-1 ms-3">
         <p class="course-category text-end">${category.name}</p>
         <div class="d-flex justify-content-end custom-btn">
-          <a id="edit-icon" data-bs-toggle="modal" data-bs-target="#editModal-${id}"><i class="fa-solid fa-pen-to-square" ></i></a>
-          <a id="delete-icon" data-bs-toggle="modal" data-bs-target="#confirmationModal-${id}"><i class="fa-solid fa-trash-can"></i></a>
+          <a id="edit-icon" data-bs-toggle="modal" data-bs-target="#editModal-${id}" style="display: ${
+            userRoles !== "ADMIN" ? "none" : "block"
+          }" ><i class="fa-solid fa-pen-to-square" ></i></a>
+          <a id="delete-icon" data-bs-toggle="modal" data-bs-target="#confirmationModal-${id}" style="display: ${
+            userRoles !== "ADMIN" ? "none" : "block"
+          }"><i class="fa-solid fa-trash-can"></i></a>
         </div>
       </div>
     </div>

@@ -54,6 +54,7 @@ Object.keys(initialData).forEach((key) => {
     event.preventDefault();
     submitCallback(getFormData(form), createModal);
     $('#create-modal').modal('hide');
+    location.reload();
   });
 
   document.getElementById("courseForm").reset();
