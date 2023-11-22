@@ -1,6 +1,8 @@
 import Router from "../../router";
 import LoginModal from "../modal/LoginModal";
+import LogoutModal from "../modal/LogoutModal";
 import { handleLogin } from "../../services/userService";
+import { handleLogout } from "../../services/userService";
 
 const NavBar = (root) => {
   const navBar = document.createElement("nav");
@@ -19,6 +21,11 @@ const NavBar = (root) => {
           <p class="login-text">Login</p>
           <i class="fa-regular fa-user"></i>
         </a>
+
+        <a class="logout trigger-btn" id="openModal" data-toggle="modal" >
+          <p class="logout-text">Logout</p>
+          <i class="fa-regular fa-user"></i>
+        </a>
       </nav>
     </div>
   `;
@@ -26,14 +33,15 @@ const NavBar = (root) => {
   root.appendChild(navBar);
 
   const coursesLink = document.getElementById("coursesLink");
-  const storedObject = JSON.parse(localStorage.getItem('userSession'));
+  const storedObject = JSON.parse(localStorage.getItem("userSession"));
   if (!storedObject) {
-    coursesLink.style.display = 'none';
+    coursesLink.style.display = "none";
   } else {
-    coursesLink.style.display = 'block';
+    coursesLink.style.display = "block";
   }
 
   document.body.appendChild(LoginModal());
+  document.body.appendChild(LogoutModal());
 
   document
     .getElementById("homeLink")
@@ -60,15 +68,30 @@ const NavBar = (root) => {
       $("#loginModal").modal("show");
     });
 
-  // Close modal when the close button is clicked
-  const closeButton = document.querySelector("#loginModal .close");
-  closeButton.addEventListener("click", function (event) {
+  document
+    .getElementById("openModal")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      $("#logoutModal").modal("show");
+    });
+
+  function handleModalCancel() {
     event.preventDefault();
-    $("#loginModal").modal("hide");
-  });
+    $("#logoutModal").modal("hide");
+  }
+
+  const closeButton = document.querySelector("#loginModal .close");
+  closeButton.addEventListener("click", handleModalCancel);
+
+  const closeButtonLogout = document.querySelector("#logoutModal .close");
+  closeButtonLogout.addEventListener("click", handleModalCancel);
+
+  const cancelButtonLogout = document.querySelector(
+    "#logoutModal .modal-footer .btn-secondary"
+  );
+  cancelButtonLogout.addEventListener("click", handleModalCancel);
 
   const loginForm = document.getElementById("loginForm");
-
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -77,6 +100,14 @@ const NavBar = (root) => {
     console.log(username);
 
     handleLogin(username, password);
+  });
+
+  const logoutButton = document.querySelector(
+    "#logoutModal .modal-footer .btn-primary"
+  );
+  logoutButton.addEventListener("click", function () {
+    handleLogout();
+    window.location.href = "/";
   });
 };
 
