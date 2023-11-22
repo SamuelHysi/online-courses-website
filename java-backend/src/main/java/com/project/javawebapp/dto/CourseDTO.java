@@ -1,5 +1,7 @@
 package com.project.javawebapp.dto;
 
+import jakarta.persistence.Column;
+
 import java.time.LocalDateTime;
 
 public class CourseDTO {
@@ -7,7 +9,10 @@ public class CourseDTO {
     private String title;
     private String content;
     private CategoryDTO category;
+
     private LocalDateTime createdAt;
+    private String author;
+    private LocalDateTime updatedAt;
 
     public CourseDTO() {
     }
@@ -50,5 +55,21 @@ public class CourseDTO {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
     }
 }

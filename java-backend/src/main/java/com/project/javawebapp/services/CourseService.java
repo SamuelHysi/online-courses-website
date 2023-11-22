@@ -64,7 +64,10 @@ public class CourseService implements ICourseService {
 
         if (course.getCreatedAt() == null) {
             course.setCreatedAt(LocalDateTime.now());
+            course.setUpdatedAt(LocalDateTime.now());
         }
+
+        course.setAuthor("random");
 
         Course savedCourse = courseRepository.save(course);
 
@@ -78,6 +81,7 @@ public class CourseService implements ICourseService {
 
         existingCourse.setTitle(updatedCourseDTO.getTitle());
         existingCourse.setContent(updatedCourseDTO.getContent());
+        existingCourse.setUpdatedAt(LocalDateTime.now());
 
         if (updatedCourseDTO.getCategory() != null && updatedCourseDTO.getCategory().getName() != null) {
 
