@@ -151,9 +151,15 @@
   text-align: left;
 }
 
-.created-at {
+.created-at,
+.updated-at {
   font-size: 12px;
   margin-bottom: 0;
+}
+
+.author {
+  font-size: 16px;
+  font-style: italic;
 }
 
 .text-card {

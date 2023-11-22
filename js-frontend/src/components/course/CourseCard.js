@@ -4,7 +4,15 @@ import "@popperjs/core";
 import DeleteModal from "../modal/DeleteModal";
 import UpdateModal from "../modal/EditModal";
 
-const CourseCard = (id, title, category, content, createdAt) => {
+const CourseCard = (
+  id,
+  title,
+  category,
+  content,
+  createdAt,
+  author,
+  updatedAt
+) => {
   const card = document.createElement("div");
 
   card.innerHTML = `
@@ -17,6 +25,8 @@ const CourseCard = (id, title, category, content, createdAt) => {
         <p>${content}</p>
       </div>
         <p class="created-at">Created Date: ${formatCreatedAt(createdAt)}</p>
+        <p class="updated-at">Updated Date: ${formatUpdatedAt(updatedAt)}</p>
+        <p class="author">Author: ${author}</p>
       </div>
       <div class="flex-grow-1 ms-3">
         <p class="course-category text-end">${category.name}</p>
@@ -65,7 +75,9 @@ const CourseCard = (id, title, category, content, createdAt) => {
               </div>
               <div class="mb-3">
                 <label for="editCategory" class="form-label">Category</label>
-                <input type="text" class="form-control" id="editCategory" value="${category.name}" name="category-${id}">
+                <input type="text" class="form-control" id="editCategory" value="${
+                  category.name
+                }" name="category-${id}">
               </div>
               <div class="mb-3">
                 <label for="editContent" class="form-label">Content</label>
@@ -83,16 +95,25 @@ const CourseCard = (id, title, category, content, createdAt) => {
   `;
 
   // Function to format createdAt date
-function formatCreatedAt(createdAt) {
-  if (createdAt) {
-    const date = new Date(createdAt);
-  console.log("date", date);
-  console.log("createdAt", createdAt);
-  const options = { day: 'numeric', hour: 'numeric', minute: 'numeric' };
-  return new Intl.DateTimeFormat('en-US', options).format(date);
+  function formatCreatedAt(createdAt) {
+    if (createdAt) {
+      const date = new Date(createdAt);
+      console.log("date", date);
+      console.log("createdAt", createdAt);
+      const options = { day: "numeric", hour: "numeric", minute: "numeric" };
+      return new Intl.DateTimeFormat("en-US", options).format(date);
+    }
   }
-  
-}
+
+  function formatUpdatedAt(updatedAt) {
+    // if (updatedAt) {
+    const date = new Date(updatedAt);
+    console.log("date", date);
+    console.log("updatedAt", updatedAt);
+    const options = { day: "numeric", hour: "numeric", minute: "numeric" };
+    return new Intl.DateTimeFormat("en-US", options).format(date);
+    // }
+  }
 
   DeleteModal();
 
