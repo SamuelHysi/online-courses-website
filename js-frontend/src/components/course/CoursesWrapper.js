@@ -51,9 +51,13 @@ const CoursesWrapper = async (root) => {
   coursePage.innerHTML = `
   <div class="row">
   <div class="searchContainer">
-      
-  <div class="searchInputContainer">
+  <div class="goBackButtonContainer">
+  <button type="button" class="btn btn-light go-back-btn">Back to courses</button>
+  </div>
+  <div class="searchCoursesTitleContainer">
   <h3 class="searchCoursesTitle">Search Courses</h3>
+  </div>
+  <div class="searchBarsContainer">
   <input type="text" class="searchBar" id="titleSearchBar" placeholder="Title">
   <input type="text" class="searchBar" id="categorySearchBar" placeholder="Category">
   <button id="searchBtn" class="searchBtn">Search</button>
