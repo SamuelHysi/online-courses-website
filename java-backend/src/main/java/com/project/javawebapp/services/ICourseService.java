@@ -1,7 +1,6 @@
 package com.project.javawebapp.services;
 
 import com.project.javawebapp.dto.CourseDTO;
-import com.project.javawebapp.dto.CourseFilterDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 
 import java.util.List;
@@ -19,5 +18,5 @@ public interface ICourseService {
 
     void deleteCourse(Long courseId);
 
-    List<CourseFilterDTO> searchCourses(String title, String categoryName);
+    List<CourseDTO> searchCourses(String title, String categoryName);
 }
