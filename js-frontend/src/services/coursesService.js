@@ -78,8 +78,9 @@ const filterCourses = async (title, category) => {
     }
 
     const courses = await response.json();
-    return courses.map(({ id, title, category, content, createdAt }) =>
-      CourseCard(id, title, category, content, createdAt)
+    return courses.map(
+      ({ id, title, category, content, createdAt, author, updatedAt }) =>
+        CourseCard(id, title, category, content, createdAt, author, updatedAt)
     );
   } catch (error) {
     console.error("There was a problem with the fetch operation:", error);
