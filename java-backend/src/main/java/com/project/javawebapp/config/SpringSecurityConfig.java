@@ -25,13 +25,13 @@ public class SpringSecurityConfig {
     private UserDetailsServiceImpl userDetailsService;
 
     @Bean
-    public CustomAuthenticationFilter customAuthenticationFilter() {
-        return new CustomAuthenticationFilter(userDetailsService);
+    public static PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public static PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    public CustomAuthenticationFilter customAuthenticationFilter() {
+        return new CustomAuthenticationFilter(userDetailsService);
     }
 
     @Bean
@@ -47,16 +47,10 @@ public class SpringSecurityConfig {
                 .authorizeRequests(authorize ->
                         authorize.requestMatchers("/api/login/**").permitAll()
                                 .requestMatchers("/api/logout/**").permitAll()
-                                .requestMatchers("/api/users/**").hasAuthority("ADMIN")
-                                .requestMatchers("/api/roles/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.GET, "/api/courses/**").hasAnyAuthority("USER", "ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.PUT, "/api/courses/**").hasAuthority("ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/courses/**").hasAuthority("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/categories/**").hasAnyAuthority("USER", "ADMIN")
-                                .requestMatchers(HttpMethod.POST, "/api/categories/**").hasAuthority("ADMIN")
-                                .requestMatchers(HttpMethod.PUT, "/api/categories/**").hasAuthority("ADMIN")
-                                .requestMatchers(HttpMethod.DELETE, "/api/categories/**").hasAuthority("ADMIN")
                                 .anyRequest().authenticated()
                 ).addFilterBefore(customAuthenticationFilter(), AnonymousAuthenticationFilter.class)
                 .exceptionHandling().accessDeniedHandler(accessDeniedHandler())
