@@ -12,11 +12,7 @@ const DeleteModal = () => {
       const cardToRemove = document.getElementById("card-"+idOfCard);
       cardToRemove.remove();
   
-      // const modalId = '#confirmationModal-' + idOfCard;
-      // $(modalId).modal('hide');
-      const confirmationModal = document.getElementById('confirmationModal-' + idOfCard);
-      const bootstrapModal = new bootstrap.Modal(confirmationModal);
-      bootstrapModal.hide();
+      location.reload();
     } catch (error) {
       console.error("Error deleting course:", error.message);
     }

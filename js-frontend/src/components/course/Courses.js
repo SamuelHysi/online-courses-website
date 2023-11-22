@@ -6,8 +6,8 @@ const Courses = async () => {
     try {
       const courses = await getCourses();
       console.log("Courses:", courses);
-      return courses.map(({ id, title, category, content }) =>
-        CourseCard(id, title, category, content)
+      return courses?.map(({ id, title, category, content, createdAt }) =>
+        CourseCard(id, title, category, content, createdAt)
       );
     } catch (error) {
       console.error("Error:", error.message);

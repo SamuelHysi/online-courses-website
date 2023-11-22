@@ -4,7 +4,7 @@ import "@popperjs/core";
 import DeleteModal from "../modal/DeleteModal";
 import UpdateModal from "../modal/EditModal";
 
-const CourseCard = (id, title, category, content) => {
+const CourseCard = (id, title, category, content, createdAt) => {
   const card = document.createElement("div");
 
   card.innerHTML = `
@@ -12,8 +12,11 @@ const CourseCard = (id, title, category, content) => {
   <div class="card-body">
     <div class="d-flex">
       <div class="flex-shrink text-card">
+      <div clas="titleAndcontent">
         <h3>${title}</h3>
         <p>${content}</p>
+      </div>
+        <p class="created-at">Created Date: ${formatCreatedAt(createdAt)}</p>
       </div>
       <div class="flex-grow-1 ms-3">
         <p class="course-category text-end">${category.name}</p>
@@ -78,6 +81,18 @@ const CourseCard = (id, title, category, content) => {
       </div>
     </div>
   `;
+
+  // Function to format createdAt date
+function formatCreatedAt(createdAt) {
+  if (createdAt) {
+    const date = new Date(createdAt);
+  console.log("date", date);
+  console.log("createdAt", createdAt);
+  const options = { day: 'numeric', hour: 'numeric', minute: 'numeric' };
+  return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
+  
+}
 
   DeleteModal();
 
