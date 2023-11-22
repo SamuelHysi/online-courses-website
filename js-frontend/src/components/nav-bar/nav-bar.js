@@ -4,6 +4,7 @@ import LogoutModal from "../modal/LogoutModal";
 import { handleLogin } from "../../services/userService";
 import { handleLogout } from "../../services/userService";
 
+const storedObject = JSON.parse(localStorage.getItem("userSession"));
 const NavBar = (root) => {
   const navBar = document.createElement("nav");
   navBar.innerHTML = `
@@ -17,12 +18,16 @@ const NavBar = (root) => {
         <a class="nav-link" href="/" id="homeLink">Home</a>
         <a class="nav-link" href="/courses" id="coursesLink">Courses</a>
 
-        <a class="login trigger-btn" id="openModalLink" data-toggle="modal" >
+        <a class="login trigger-btn" id="openModalLink" data-toggle="modal" style="display: ${
+          !storedObject ? "block" : "none"
+        }">
           <p class="login-text">Login</p>
           <i class="fa-regular fa-user"></i>
         </a>
 
-        <a class="logout trigger-btn" id="openModal" data-toggle="modal" >
+        <a class="logout trigger-btn" id="openModal" data-toggle="modal" style="display: ${
+          storedObject ? "block" : "none"
+        }">
           <p class="logout-text">Logout</p>
           <i class="fa-regular fa-user"></i>
         </a>
@@ -33,7 +38,7 @@ const NavBar = (root) => {
   root.appendChild(navBar);
 
   const coursesLink = document.getElementById("coursesLink");
-  const storedObject = JSON.parse(localStorage.getItem("userSession"));
+
   if (!storedObject) {
     coursesLink.style.display = "none";
   } else {
@@ -75,21 +80,24 @@ const NavBar = (root) => {
       $("#logoutModal").modal("show");
     });
 
-  function handleModalCancel() {
+  function handleLogoutModalCancel() {
     event.preventDefault();
     $("#logoutModal").modal("hide");
   }
 
   const closeButton = document.querySelector("#loginModal .close");
-  closeButton.addEventListener("click", handleModalCancel);
+  closeButton.addEventListener("click", function () {
+    event.preventDefault();
+    $("#loginModal").modal("hide");
+  });
 
   const closeButtonLogout = document.querySelector("#logoutModal .close");
-  closeButtonLogout.addEventListener("click", handleModalCancel);
+  closeButtonLogout.addEventListener("click", handleLogoutModalCancel);
 
   const cancelButtonLogout = document.querySelector(
     "#logoutModal .modal-footer .btn-secondary"
   );
-  cancelButtonLogout.addEventListener("click", handleModalCancel);
+  cancelButtonLogout.addEventListener("click", handleLogoutModalCancel);
 
   const loginForm = document.getElementById("loginForm");
   loginForm.addEventListener("submit", function (event) {
