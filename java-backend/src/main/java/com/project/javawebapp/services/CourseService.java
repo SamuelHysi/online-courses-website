@@ -41,15 +41,6 @@ public class CourseService implements ICourseService {
     }
 
     @Override
-    public List<CourseDTO> getCoursesByCategory(Long categoryId) throws CourseServiceException {
-        Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new CourseServiceException("Category not found with id: " + categoryId));
-
-        List<Course> courses = courseRepository.findByCategory(category);
-        return appMapper.courseListToCourseDTOList(courses);
-    }
-
-    @Override
     public CourseDTO createCourse(CourseDTO courseDTO) {
         Category category = categoryRepository.findByName(courseDTO.getCategory().getName()).orElse(null);
 
@@ -64,7 +55,10 @@ public class CourseService implements ICourseService {
 
         if (course.getCreatedAt() == null) {
             course.setCreatedAt(LocalDateTime.now());
+            course.setUpdatedAt(LocalDateTime.now());
         }
+
+        course.setAuthor("random");
 
         Course savedCourse = courseRepository.save(course);
 
@@ -78,6 +72,7 @@ public class CourseService implements ICourseService {
 
         existingCourse.setTitle(updatedCourseDTO.getTitle());
         existingCourse.setContent(updatedCourseDTO.getContent());
+        existingCourse.setUpdatedAt(LocalDateTime.now());
 
         if (updatedCourseDTO.getCategory() != null && updatedCourseDTO.getCategory().getName() != null) {
 
