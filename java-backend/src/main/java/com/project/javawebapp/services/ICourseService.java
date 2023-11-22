@@ -10,8 +10,6 @@ public interface ICourseService {
 
     List<CourseDTO> getAllCourses();
 
-    List<CourseDTO> getCoursesByCategory(Long categoryId) throws CourseServiceException;
-
     CourseDTO createCourse(CourseDTO courseDTO);
 
     CourseDTO updateCourse(Long courseId, CourseDTO updatedCourseDTO) throws CourseServiceException;

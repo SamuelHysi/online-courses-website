@@ -41,15 +41,6 @@ public class CourseService implements ICourseService {
     }
 
     @Override
-    public List<CourseDTO> getCoursesByCategory(Long categoryId) throws CourseServiceException {
-        Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new CourseServiceException("Category not found with id: " + categoryId));
-
-        List<Course> courses = courseRepository.findByCategory(category);
-        return appMapper.courseListToCourseDTOList(courses);
-    }
-
-    @Override
     public CourseDTO createCourse(CourseDTO courseDTO) {
         Category category = categoryRepository.findByName(courseDTO.getCategory().getName()).orElse(null);
 
