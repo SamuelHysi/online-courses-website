@@ -21,7 +21,15 @@ export const handleLogin = async (username, password) => {
     if (response.ok) {
       const data = await response.json();
       const sessionId = data.sessionId;
+      const userRole = data.userRole;
+      console.log(data);
+
       localStorage.setItem("userSession", JSON.stringify(sessionId));
+      console.log(
+        "localstorage",
+        localStorage.setItem("userSession", JSON.stringify(sessionId))
+      );
+      console.log("Session ID:", sessionId);
       document.cookie = `JSESSIONID=${sessionId}`;
       location.reload();
     } else {

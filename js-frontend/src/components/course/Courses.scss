@@ -43,18 +43,13 @@
   display: flex;
   align-items: center;
   flex-direction: row;
-  width: 80%;
+  width: 100%;
   margin: 0 auto;
-}
-
-.searchInputContainer {
-  display: flex;
-  align-items: center;
-  margin: 0 auto;
+  // row-gap: 50px;
+  justify-content: center;
 }
 
 .searchCoursesTitle {
-  // align-self: center;
   margin-right: 50px;
 }
 
@@ -172,23 +167,26 @@
   justify-content: center;
 }
 
-.footer {
+.goBackButtonContainer {
+  margin-right: 200px;
+}
 
+.footer {
   background-color: #0000003d;
-    border: 1px solid #ffffff4d;
-    margin-bottom: 20px;
+  border: 1px solid #ffffff4d;
+  margin-bottom: 20px;
 
   .social-icons {
     margin-top: 10px;
 
     a {
-      text-decoration: none; 
-      margin-right: 15px;   
+      text-decoration: none;
+      margin-right: 15px;
       color: #86b7fe;
-      
+
       &:hover {
-        color: #0066cc;      // Set the hover color (change to your preferred hover color)
-      }           
+        color: #0066cc; // Set the hover color (change to your preferred hover color)
+      }
     }
   }
 }
