@@ -1,5 +1,6 @@
 package com.project.javawebapp.services;
 
+import com.project.javawebapp.config.UserDetailsServiceImpl;
 import com.project.javawebapp.dto.CourseDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 import com.project.javawebapp.mapper.AppMapper;
@@ -8,6 +9,9 @@ import com.project.javawebapp.models.Course;
 import com.project.javawebapp.repositories.CategoryRepository;
 import com.project.javawebapp.repositories.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -18,6 +22,11 @@ public class CourseService implements ICourseService {
     private final CourseRepository courseRepository;
     private final CategoryRepository categoryRepository;
     private final AppMapper appMapper;
+
+    @Autowired
+    private AuthenticationManager authenticationManager;
+    @Autowired
+    private UserDetailsServiceImpl userDetailsService;
 
     @Autowired
     public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, AppMapper appMapper) {
@@ -43,7 +52,8 @@ public class CourseService implements ICourseService {
     @Override
     public CourseDTO createCourse(CourseDTO courseDTO) {
         Category category = categoryRepository.findByName(courseDTO.getCategory().getName()).orElse(null);
-
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String loggedInUser = authentication.getName();
 
         if (category == null) {
             category = appMapper.categoryDTOToCategory(courseDTO.getCategory());
@@ -58,7 +68,11 @@ public class CourseService implements ICourseService {
             course.setUpdatedAt(LocalDateTime.now());
         }
 
-        course.setAuthor("random");
+        if (loggedInUser != null) {
+            course.setAuthor(loggedInUser);
+        } else {
+            course.setAuthor("Anonymous");
+        }
 
         Course savedCourse = courseRepository.save(course);
 
