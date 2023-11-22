@@ -106,6 +106,14 @@ const NavBar = (root) => {
     console.log(username);
 
     handleLogin(username, password);
+
+    const toastMessage = document.getElementById("toast-message");
+    const userRoles = JSON.parse(localStorage.getItem("roleOfUser"));
+    if (userRoles !== 'ADMIN' || userRoles !== 'USER') {
+      toastMessage.style.display = "block";
+    } else {
+      toastMessage.style.display = "none";
+    }
   });
 
   const logoutButton = document.querySelector(

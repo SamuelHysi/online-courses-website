@@ -25,6 +25,9 @@ const LoginModal = () => {
                 <input id="password" type="password" class="form-control" name="password" placeholder="Password" required="required">
               </div>
             </div>
+            <div id="toast-message" style="display: none;">
+              <p>User Doesn't exist!</p>
+            </div>
             <div class="form-group btn-group">
               <button id="login" type="submit" class="btn btn-primary btn-block btn-lg">Login</button>
             </div>
