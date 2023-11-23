@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -19,7 +20,7 @@ public class CourseController {
     private ICourseService courseService;
 
     @PostMapping
-    public ResponseEntity<CourseDTO> createCourse(@RequestBody CourseDTO courseDTO) {
+    public ResponseEntity<CourseDTO> createCourse(@RequestBody CourseDTO courseDTO) throws IOException, InterruptedException {
         CourseDTO createdCourse = courseService.createCourse(courseDTO);
         return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
     }
@@ -45,7 +46,7 @@ public class CourseController {
         try {
             CourseDTO updatedCourse = courseService.updateCourse(courseId, courseDTO);
             return new ResponseEntity<>(updatedCourse, HttpStatus.OK);
-        } catch (CourseServiceException e) {
+        } catch (CourseServiceException | IOException | InterruptedException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }

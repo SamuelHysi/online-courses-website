@@ -30,6 +30,8 @@ public class Course {
     @Column(nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime updatedAt;
 
+    private String authorIpAddress;
+
     public Long getId() {
         return id;
     }
@@ -84,5 +86,13 @@ public class Course {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getAuthorIpAddress() {
+        return authorIpAddress;
+    }
+
+    public void setAuthorIpAddress(String authorIpAddress) {
+        this.authorIpAddress = authorIpAddress;
     }
 }

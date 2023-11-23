@@ -3,6 +3,7 @@ package com.project.javawebapp.services;
 import com.project.javawebapp.dto.CourseDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface ICourseService {
@@ -10,9 +11,9 @@ public interface ICourseService {
 
     List<CourseDTO> getAllCourses();
 
-    CourseDTO createCourse(CourseDTO courseDTO);
+    CourseDTO createCourse(CourseDTO courseDTO) throws IOException, InterruptedException;
 
-    CourseDTO updateCourse(Long courseId, CourseDTO updatedCourseDTO) throws CourseServiceException;
+    CourseDTO updateCourse(Long courseId, CourseDTO updatedCourseDTO) throws CourseServiceException, IOException, InterruptedException;
 
     void deleteCourse(Long courseId);
 
