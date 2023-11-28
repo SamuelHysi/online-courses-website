@@ -1,5 +1,6 @@
 package com.project.javawebapp.controllers;
 
+import com.project.javawebapp.dto.CategoryDTO;
 import com.project.javawebapp.dto.CourseDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 import com.project.javawebapp.services.ICourseService;
@@ -68,6 +69,18 @@ public class CourseController {
             return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.ok(foundCourses);
+        }
+    }
+
+    @GetMapping("/categories")
+    public ResponseEntity<List<CategoryDTO>> getCategories() {
+
+        List<CategoryDTO> foundCategories = courseService.getAllCategories();
+
+        if (foundCategories.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.ok(foundCategories);
         }
     }
 }

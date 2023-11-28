@@ -88,4 +88,24 @@ const filterCourses = async (title, category) => {
   }
 };
 
-export { getCourses, createCourse, updateCourse, deleteCourse, filterCourses };
+const getCategories = async () => {
+  const response = await fetch(`${BASE_URL}/courses/categories`, {
+    method: "GET",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const categories = await response.json();
+  console.log(categories);
+  return categories;
+};
+
+export {
+  getCourses,
+  createCourse,
+  updateCourse,
+  deleteCourse,
+  filterCourses,
+  getCategories,
+};

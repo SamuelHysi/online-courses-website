@@ -8,6 +8,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.util.List;
+import java.util.Optional;
 
 @Mapper(componentModel = "spring")
 public interface AppMapper {
@@ -19,5 +20,7 @@ public interface AppMapper {
     Course courseDTOToCourse(CourseDTO courseDTO);
 
     List<CourseDTO> courseListToCourseDTOList(List<Course> courses);
+
+    List<CategoryDTO> categoriesListToCategoryDTOList(List<Category> categories);
 
 }

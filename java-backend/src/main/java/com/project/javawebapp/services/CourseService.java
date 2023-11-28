@@ -1,6 +1,7 @@
 package com.project.javawebapp.services;
 
 import com.project.javawebapp.config.UserDetailsServiceImpl;
+import com.project.javawebapp.dto.CategoryDTO;
 import com.project.javawebapp.dto.CourseDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 import com.project.javawebapp.httpclient.IpService;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CourseService implements ICourseService {
@@ -125,5 +127,11 @@ public class CourseService implements ICourseService {
     public List<CourseDTO> searchCourses(String title, String categoryName) {
         List<Course> courses = courseRepository.getCoursesByTitleAndCategory(title, categoryName);
         return appMapper.courseListToCourseDTOList(courses);
+    }
+
+    @Override
+    public List<CategoryDTO> getAllCategories() {
+        List<Category> foundCategories = categoryRepository.findAll();
+        return appMapper.categoriesListToCategoryDTOList(foundCategories);
     }
 }

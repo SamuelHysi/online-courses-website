@@ -1,7 +1,11 @@
 import createModal from "../modal/CreateModal";
 import Courses from "./Courses";
 import CourseCard from "./CourseCard";
-import { createCourse, filterCourses } from "../../services/coursesService";
+import {
+  createCourse,
+  filterCourses,
+  getCategories,
+} from "../../services/coursesService";
 // import { createCategory, getAllCategories } from '../../services/categoriesServices';
 
 const addNewCourse = async (formData, modalInstance) => {
@@ -60,8 +64,9 @@ const CoursesWrapper = async (root) => {
   <h3 class="searchCoursesTitle">Search Courses</h3>
   </div>
   <div class="searchBarsContainer">
+  <select id="categoryDropdown" class="categoryDropdown">
+  </select>
   <input type="text" class="searchBar" id="titleSearchBar" placeholder="Title">
-  <input type="text" class="searchBar" id="categorySearchBar" placeholder="Category">
   <button id="searchBtn" class="searchBtn">Search</button>
   </div>
   </div>
@@ -113,9 +118,26 @@ const CoursesWrapper = async (root) => {
 
   const getSearchValues = () => {
     const title = document.getElementById("titleSearchBar").value;
-    const category = document.getElementById("categorySearchBar").value;
+    const category = document.getElementById("categoryDropdown").value;
     return { title, category };
   };
+
+  const populateCategoriesDropdown = async () => {
+    try {
+      const categories = await getCategories();
+      const dropdown = document.getElementById("categoryDropdown");
+      categories.forEach((category) => {
+        const option = document.createElement("option");
+        option.value = category.name;
+        option.text = category.name;
+        dropdown.appendChild(option);
+      });
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+    }
+  };
+
+  populateCategoriesDropdown();
 
   const displayFilteredCourses = async (filteredCourses) => {
     try {

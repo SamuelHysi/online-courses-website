@@ -1,5 +1,5 @@
 import CourseCard from "./CourseCard";
-import { getCourses } from "../../services/coursesService";
+import { getCourses, getCategories } from "../../services/coursesService";
 
 const Courses = async () => {
   async function fetchData() {
