@@ -13,15 +13,15 @@ public class JavaWebAppApplication implements CommandLineRunner {
 
     private final RolePopulatorService rolePopulatorService;
     private final UserPopulatorService userPopulatorService;
-    private final CategoryPopulatorService categoryPopulatorService;
+
+    private final CategoryPopulatorService courseCategoryPopulatorService;
     private final CoursePopulatorService coursePopulatorService;
 
-
-    public JavaWebAppApplication(RolePopulatorService rolePopulatorService, UserPopulatorService userPopulatorService, CategoryPopulatorService categoryPopulatorService, CoursePopulatorService coursePopulatorService) {
+    public JavaWebAppApplication(RolePopulatorService rolePopulatorService, UserPopulatorService userPopulatorService, CategoryPopulatorService courseCategoryPopulatorService, CoursePopulatorService coursePopulatorService) {
         this.rolePopulatorService = rolePopulatorService;
         this.userPopulatorService = userPopulatorService;
-        this.categoryPopulatorService = categoryPopulatorService;
-        this.coursePopulatorService=coursePopulatorService;
+        this.courseCategoryPopulatorService = courseCategoryPopulatorService;
+        this.coursePopulatorService = coursePopulatorService;
     }
 
     public static void main(String[] args) {
@@ -32,7 +32,7 @@ public class JavaWebAppApplication implements CommandLineRunner {
     public void run(String... args) {
         rolePopulatorService.populateRoles();
         userPopulatorService.populateUsers();
-        categoryPopulatorService.populateRoles();
+        courseCategoryPopulatorService.populateRoles();
         coursePopulatorService.populateUsers();
     }
 }
