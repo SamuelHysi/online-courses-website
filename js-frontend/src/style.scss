@@ -1,4 +1,3 @@
-// Import all of Bootstrap's CSS
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import '@fortawesome/fontawesome-free/css/fontawesome.css';
@@ -7,11 +6,8 @@
 @import '@fortawesome/fontawesome-free/css/brands.css';
 
 @import "../src/components/nav-bar/nav-bar.scss";
-@import "../src/components/welcome-page/welcome-page.scss";
-@import "../src/components/course/Courses.scss";
 
 body {
     background-image: url(./../public/darkness.png);
     background-repeat:  repeat;
 }
-

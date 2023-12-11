@@ -1,5 +1,48 @@
+import {
+  createCourse
+} from "../../services/coursesService";
+import CourseCard from "../course/CourseCard";
+import getFormData from '../helpers/helpers';
 
-const createModal = (submitCallback, initialData = {}) => {
+const addNewCourse = async (formData) => {
+  const { title, category, content } = formData;
+
+  // Create a new course object
+  const newCourse = {
+    title,
+    content,
+    category: {
+      name: category,
+    },
+  };
+
+  try {
+    // API: Create a new course
+    const createdCourse = await createCourse(newCourse);
+
+    // DOM: Create a new CourseCard and append it to the list
+    const newCourseCard = CourseCard(
+      createdCourse.id,
+      createdCourse.title,
+      createdCourse.category, // Use the category name from the createdCourse object
+      createdCourse.content
+    );
+
+    const cardsContainer = document.querySelector(".row-cards");
+    const newCardContainer = document.createElement("div");
+    newCardContainer.classList.add("col-4");
+    newCardContainer.appendChild(newCourseCard);
+    cardsContainer.appendChild(newCardContainer);
+
+    // Close the modal after adding a new course
+    $("#create-modal").modal("hide");
+  } catch (error) {
+    console.error("Error creating course:", error.message);
+  }
+};
+
+
+const createModal = (initialData = {}) => {
   // Create your modal structure here
   const modal = document.createElement("div");
   modal.innerHTML = `
@@ -43,34 +86,18 @@ Object.keys(initialData).forEach((key) => {
   // Attach the modal to the DOM
   document.body.appendChild(modal);
 
-  // Initialize the Bootstrap modal
-  // const modalInstance = new bootstrap.Modal(modal);
   const createModal = document.getElementById('create-modal');
-  
 
   // Attach form submission event
   const form = document.getElementById("courseForm");
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    submitCallback(getFormData(form), createModal);
+    addNewCourse(getFormData(form), createModal);
     $('#create-modal').modal('hide');
-    location.reload();
   });
 
   document.getElementById("courseForm").reset();
   
-};
-
-// Helper function to get form data
-const getFormData = (form) => {
-  const formData = new FormData(form);
-  const data = {};
-
-  formData.forEach((value, key) => {
-    data[key] = value;
-  });
-
-  return data;
 };
 
 export default createModal;

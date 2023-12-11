@@ -1,104 +1,103 @@
 .container {
-    max-width: 100%;
-    height: auto;
-    padding-left: 0;
-    color: white;
+  max-width: 100%;
+  height: auto;
+  padding-left: 0;
+  color: white;
+}
+
+.universalImg {
+  background-image: url(../../../public/universalCourse.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 600px;
+  width: 100%;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.overlay-text {
+  color: white;
+  font-size: 40px;
+  text-align: center;
+  padding: 115px;
+}
+
+.container-1 {
+  background-image: url('/public/online-learning.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 12% 15%;
+  width: 101.9%;
+
+  .first-container {
+    margin-bottom: 40px;
   }
 
-  .universalImg {
-    background-image: url(../../../public/universalCourse.jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 600px;
-    width: 100%;
-    margin-top: 50px;
-    margin-bottom: 50px;
+  .subtitle {
+    font-weight: 600;
+    font-size: 24px;
   }
 
-  .overlay-text {
-    color: white;
-    font-size: 40px;
-    text-align: center;
-    padding: 115px;
-  }
-  
-  .container-1 {
-    background-image: url('/public/online-learning.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    padding: 12% 15%;
-    width: 101.9%;
-  
-    .first-container {
-      margin-bottom: 40px;
-    }
-  
-    .subtitle {
-      font-weight: 600;
-      font-size: 24px;
-    }
-  
-    .title {
-      font-size: 48px;
-    }
-  
-    .description {
-      font-size: 24px;
-      font-weight: normal;
-    }
-  
-    .message-date {
-      margin-top: 24px;
-  
-      .message-date-container {
-        padding-left: 0;
-        .date-icon {
-          font-size: 16px;
-          padding: 3px 0 0 5px;
-        }
-      }
-    }
-  
-    // Responsive styles
-    @media screen and (max-width: 1200px) {
-      padding: 15% 10%;
-    }
-  
-    @media screen and (max-width: 768px) {
-      padding: 20% 5%;
-    }
-  }
-  
-  .row-cards {
-    margin: 1% 0;
-  }
-  
-  .courses-card {
-    background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
-    border: none;
-    color: #002F53;
-    box-shadow: 5px 5px 25px black;
-  }
-  
   .title {
-    color: white;
-    text-align: center;
-    margin-top: 1%;
-    margin-bottom: 0;
+    font-size: 48px;
   }
 
-  
-  
-  // Responsive styles for cards
-  @media screen and (max-width: 768px) {
-    .row-cards {
-      flex-direction: column;
-      align-items: center;
-  
-      .card-container {
-        width: 100%;
-        margin-bottom: 20px;
+  .description {
+    font-size: 24px;
+    font-weight: normal;
+  }
+
+  .message-date {
+    margin-top: 24px;
+
+    .message-date-container {
+      padding-left: 0;
+      .date-icon {
+        font-size: 16px;
+        padding: 3px 0 0 5px;
       }
     }
   }
-  
+
+  // Responsive styles
+  @media screen and (max-width: 1200px) {
+    padding: 15% 10%;
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 20% 5%;
+  }
+}
+
+.row-cards {
+  margin: 1% 0;
+}
+
+.courses-card {
+  background: linear-gradient(135deg, #FFE8AD 60%, #FFBA5A 60%);
+  border: none;
+  color: #002F53;
+  box-shadow: 5px 5px 25px black;
+}
+
+.title {
+  color: white;
+  text-align: center;
+  margin-top: 1%;
+  margin-bottom: 0;
+}
+
+
+
+// Responsive styles for cards
+@media screen and (max-width: 768px) {
+  .row-cards {
+    flex-direction: column;
+    align-items: center;
+
+    .card-container {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+}
