@@ -6,7 +6,6 @@ import com.project.javawebapp.exceptions.CourseServiceException;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 public interface ICourseService {
     CourseDTO getCourseById(Long courseId) throws CourseServiceException;

@@ -10,7 +10,7 @@ import org.mapstruct.Mapping;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
-public interface AppMapper {
+public interface CourseMapper {
     @Mapping(source = "name", target = "name")
     Category categoryDTOToCategory(CategoryDTO categoryDTO);
 

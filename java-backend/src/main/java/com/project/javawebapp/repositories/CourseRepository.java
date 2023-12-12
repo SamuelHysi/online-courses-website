@@ -1,6 +1,5 @@
 package com.project.javawebapp.repositories;
 
-import com.project.javawebapp.models.Category;
 import com.project.javawebapp.models.Course;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

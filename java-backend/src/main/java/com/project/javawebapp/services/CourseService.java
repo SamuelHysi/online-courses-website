@@ -5,7 +5,7 @@ import com.project.javawebapp.dto.CategoryDTO;
 import com.project.javawebapp.dto.CourseDTO;
 import com.project.javawebapp.exceptions.CourseServiceException;
 import com.project.javawebapp.httpclient.IpService;
-import com.project.javawebapp.mapper.AppMapper;
+import com.project.javawebapp.mapper.CourseMapper;
 import com.project.javawebapp.models.Category;
 import com.project.javawebapp.models.Course;
 import com.project.javawebapp.repositories.CategoryRepository;
@@ -24,21 +24,22 @@ import java.util.List;
 public class CourseService implements ICourseService {
     private final CourseRepository courseRepository;
     private final CategoryRepository categoryRepository;
-    private final AppMapper appMapper;
+    private final CourseMapper courseMapper;
 
     private final IpService ipService;
 
-    @Autowired
     private AuthenticationManager authenticationManager;
-    @Autowired
+
     private UserDetailsServiceImpl userDetailsService;
 
     @Autowired
-    public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, AppMapper appMapper, IpService ipService) {
+    public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, CourseMapper courseMapper, IpService ipService, AuthenticationManager authenticationManager, UserDetailsServiceImpl userDetailsService) {
         this.courseRepository = courseRepository;
         this.categoryRepository = categoryRepository;
-        this.appMapper = appMapper;
+        this.courseMapper = courseMapper;
         this.ipService = ipService;
+        this.authenticationManager = authenticationManager;
+        this.userDetailsService = userDetailsService;
     }
 
     @Override
@@ -46,13 +47,13 @@ public class CourseService implements ICourseService {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new CourseServiceException("Course not found with id: " + courseId));
 
-        return appMapper.courseToCourseDTO(course);
+        return courseMapper.courseToCourseDTO(course);
     }
 
     @Override
     public List<CourseDTO> getAllCourses() {
         List<Course> courses = courseRepository.findAll();
-        return appMapper.courseListToCourseDTOList(courses);
+        return courseMapper.courseListToCourseDTOList(courses);
     }
 
     @Override
@@ -62,11 +63,11 @@ public class CourseService implements ICourseService {
         String loggedInUser = authentication.getName();
 
         if (category == null) {
-            category = appMapper.categoryDTOToCategory(courseDTO.getCategory());
+            category = courseMapper.categoryDTOToCategory(courseDTO.getCategory());
             category = categoryRepository.save(category);
         }
 
-        Course course = appMapper.courseDTOToCourse(courseDTO);
+        Course course = courseMapper.courseDTOToCourse(courseDTO);
         course.setCategory(category);
 
         String authorIpAddress = ipService.getAuthorIpAddress();
@@ -85,7 +86,7 @@ public class CourseService implements ICourseService {
 
         Course savedCourse = courseRepository.save(course);
 
-        return appMapper.courseToCourseDTO(savedCourse);
+        return courseMapper.courseToCourseDTO(savedCourse);
     }
 
     @Override
@@ -113,7 +114,7 @@ public class CourseService implements ICourseService {
         }
 
         courseRepository.save(existingCourse);
-        return appMapper.courseToCourseDTO(existingCourse);
+        return courseMapper.courseToCourseDTO(existingCourse);
     }
 
 
@@ -125,12 +126,12 @@ public class CourseService implements ICourseService {
     @Override
     public List<CourseDTO> searchCourses(String title, String categoryName) {
         List<Course> courses = courseRepository.getCoursesByTitleAndCategory(title, categoryName);
-        return appMapper.courseListToCourseDTOList(courses);
+        return courseMapper.courseListToCourseDTOList(courses);
     }
 
     @Override
     public List<CategoryDTO> getAllCategories() {
         List<Category> foundCategories = categoryRepository.findAll();
-        return appMapper.categoriesListToCategoryDTOList(foundCategories);
+        return courseMapper.categoriesListToCategoryDTOList(foundCategories);
     }
 }

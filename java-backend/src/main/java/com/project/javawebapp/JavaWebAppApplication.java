@@ -11,15 +11,15 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class JavaWebAppApplication implements CommandLineRunner {
 
-    private final RolePopulatorService rolePopulatorService;
     private final UserPopulatorService userPopulatorService;
+    private final RolePopulatorService rolePopulatorService;
 
     private final CategoryPopulatorService courseCategoryPopulatorService;
     private final CoursePopulatorService coursePopulatorService;
 
-    public JavaWebAppApplication(RolePopulatorService rolePopulatorService, UserPopulatorService userPopulatorService, CategoryPopulatorService courseCategoryPopulatorService, CoursePopulatorService coursePopulatorService) {
-        this.rolePopulatorService = rolePopulatorService;
+    public JavaWebAppApplication(UserPopulatorService userPopulatorService, RolePopulatorService rolePopulatorService, CategoryPopulatorService courseCategoryPopulatorService, CoursePopulatorService coursePopulatorService) {
         this.userPopulatorService = userPopulatorService;
+        this.rolePopulatorService = rolePopulatorService;
         this.courseCategoryPopulatorService = courseCategoryPopulatorService;
         this.coursePopulatorService = coursePopulatorService;
     }

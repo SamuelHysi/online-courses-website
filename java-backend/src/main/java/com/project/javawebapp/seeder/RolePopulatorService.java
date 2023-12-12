@@ -12,7 +12,19 @@ public class RolePopulatorService {
 
     @Transactional
     public void populateRoles() {
-        entityManager.createNativeQuery("INSERT INTO role (name) VALUES ('ADMIN')").executeUpdate();
-        entityManager.createNativeQuery("INSERT INTO role (name) VALUES ('USER')").executeUpdate();
+
+        boolean adminExists = entityManager.createNativeQuery("SELECT COUNT(*) FROM Role WHERE name = 'ADMIN'")
+                .getSingleResult().equals(1L);
+
+        boolean userExists = entityManager.createNativeQuery("SELECT COUNT(*) FROM Role WHERE name = 'USER'")
+                .getSingleResult().equals(1L);
+
+        if (!adminExists) {
+            entityManager.createNativeQuery("INSERT INTO role (name) VALUES ('ADMIN')").executeUpdate();
+        }
+
+        if (!userExists) {
+            entityManager.createNativeQuery("INSERT INTO role (name) VALUES ('USER')").executeUpdate();
+        }
     }
 }
