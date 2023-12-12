@@ -1,5 +1,6 @@
 import "bootstrap";
 import "@popperjs/core";
+import { handleLogin } from "../../services/userService";
 
 const LoginModal = () => {
   const modal = document.createElement("div");
@@ -26,7 +27,7 @@ const LoginModal = () => {
               </div>
             </div>
             <div id="toast-message" style="display: none;">
-              <p>User Doesn't exist!</p>
+              <p>Username or Password is incorrect!</p>
             </div>
             <div class="form-group btn-group">
               <button id="login" type="submit" class="btn btn-primary btn-block btn-lg">Login</button>
@@ -37,6 +38,22 @@ const LoginModal = () => {
         </div>
       </div>
     `;
+
+  const closeButton = modal.querySelector("#loginModal .close");
+  closeButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    $("#loginModal").modal("hide");
+  });
+
+  const loginForm = modal.querySelector("#loginForm");
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    handleLogin(username, password);
+  });
 
   return modal;
 };

@@ -1,54 +1,32 @@
 import createModal from "../modal/CreateModal";
-import Courses from "./Courses";
 import CourseCard from "./CourseCard";
+import "../course/Courses.scss";
+import Router from "../../router";
 import {
-  createCourse,
   filterCourses,
   getCategories,
+  getCourses
 } from "../../services/coursesService";
-// import { createCategory, getAllCategories } from '../../services/categoriesServices';
 
-const addNewCourse = async (formData, modalInstance) => {
-  const { title, category, content } = formData;
-
-  // Create a new course object
-  const newCourse = {
-    title,
-    content,
-    category: {
-      name: category,
-    },
-  };
-
-  try {
-    // API: Create a new course
-    const createdCourse = await createCourse(newCourse);
-
-    // DOM: Create a new CourseCard and append it to the list
-    const newCourseCard = CourseCard(
-      createdCourse.id,
-      createdCourse.title,
-      createdCourse.category, // Use the category name from the createdCourse object
-      createdCourse.content
-    );
-
-    const cardsContainer = document.querySelector(".row-cards");
-    const newCardContainer = document.createElement("div");
-    newCardContainer.classList.add("col-4");
-    newCardContainer.appendChild(newCourseCard);
-    cardsContainer.appendChild(newCardContainer);
-
-    // Close the modal after adding a new course
-    $("#create-modal").modal("hide");
-    modalInstance.remove();
-  } catch (error) {
-    console.error("Error creating course:", error.message);
+const Courses = async () => {
+  async function fetchData() {
+    try {
+      const courses = await getCourses();
+      return courses?.map(
+        ({ id, title, category, content, createdAt, author, updatedAt }) =>
+          CourseCard(id, title, category, content, createdAt, author, updatedAt)
+      );
+    } catch (error) {
+      console.error("Error:", error.message);
+    }
   }
+
+  return fetchData();
 };
 
-const userRoles = JSON.parse(localStorage.getItem("roleOfUser"));
-
 const CoursesWrapper = async (root) => {
+  const userRoles = JSON.parse(localStorage.getItem("roleOfUser"));
+
   // API: Get the list of courses
   const courses = await Courses();
 
@@ -88,18 +66,6 @@ const CoursesWrapper = async (root) => {
 </div>
   `;
 
-  // Attach the click event to the document (or a closer parent element)
-  document.addEventListener("click", function (event) {
-    // Check if the clicked element is the "searchBtn" button
-    if (event.target && event.target.id === "searchBtn") {
-      // Get the go-back-btn element
-      const goBackBtn = document.getElementById("go-back-btn");
-
-      // Set its display style to block
-      goBackBtn.style.display = "block";
-    }
-  });
-
   // DOM: Append the course page to the root element
   root.appendChild(coursePage);
 
@@ -107,14 +73,13 @@ const CoursesWrapper = async (root) => {
   const addCourseBtn = document.getElementById("addCourseBtn");
   addCourseBtn.addEventListener("click", () => {
     // Create and show the modal for adding a new course
-    createModal(addNewCourse);
+    createModal();
     $("#create-modal").modal("show");
   });
 
   // Search functionality
   const searchBtn = document.getElementById("searchBtn");
   const goBackBtn = document.getElementById("go-back-btn");
-  console.log(searchBtn);
 
   const getSearchValues = () => {
     const title = document.getElementById("titleSearchBar").value;
@@ -161,17 +126,24 @@ const CoursesWrapper = async (root) => {
 
   searchBtn.addEventListener("click", async () => {
     try {
+      const goBackBtn = document.getElementById("go-back-btn");
+      goBackBtn.style.display = "block";
+
       const { title, category } = getSearchValues();
       const filteredCourses = await filterCourses(title, category);
-      console.log(filteredCourses);
       await displayFilteredCourses(filteredCourses);
     } catch (error) {
       console.error("Error during search:", error);
     }
   });
 
-  goBackBtn.addEventListener("click", function () {
-    location.reload();
+  goBackBtn.addEventListener("click", function (event) {
+    document
+    .getElementById("go-back-btn")
+      event.preventDefault();
+      const path = "/courses";
+      history.pushState({}, "", path);
+      Router.router(path, root);
   });
 };
 

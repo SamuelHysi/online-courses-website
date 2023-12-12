@@ -1,10 +1,7 @@
-console.log("Script loaded");
-import { BASE_URL } from "../main";
+import { BASE_URL } from "../constants";
 
 export const handleLogin = async (username, password) => {
   try {
-    console.log(username);
-    console.log("Request JSON body:", JSON.stringify({ username, password }));
     const response = await fetch(`${BASE_URL}/login`, {
       method: "POST",
       headers: {
@@ -16,25 +13,25 @@ export const handleLogin = async (username, password) => {
       }),
     });
 
-    console.log("Response status:", response.status);
-
     if (response.ok) {
       const data = await response.json();
       const sessionId = data.sessionId;
       const userRole = data.userRole;
-      console.log(data);
 
       localStorage.setItem("userSession", JSON.stringify(sessionId));
       localStorage.setItem("roleOfUser", JSON.stringify(userRole));
-      console.log(
-        "localstorage",
-        localStorage.setItem("userSession", JSON.stringify(sessionId))
-      );
-      console.log("Session ID:", sessionId);
       document.cookie = `JSESSIONID=${sessionId}`;
       location.reload();
     } else {
-      console.error("Login failed:", await response.text());
+      const toastMessage = document.getElementById("toast-message");
+      const responseText  = await response.text();
+      
+      if (responseText === 'Bad credentials') {
+        toastMessage.style.display = "block";
+      } else {
+        toastMessage.style.display = "none";
+      }
+      console.error("Login failed:", responseText);
     }
   } catch (error) {
     console.error("Login failed:", error);

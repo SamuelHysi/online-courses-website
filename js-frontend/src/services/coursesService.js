@@ -1,4 +1,4 @@
-import { BASE_URL } from "../main";
+import { BASE_URL } from "../constants";
 import CourseCard from "../components/course/CourseCard";
 
 const getCourses = async () => {
@@ -57,7 +57,6 @@ const deleteCourse = async (id) => {
   if (!response.ok) {
     throw new Error(`Failed to delete the course with ID ${id}`);
   }
-  console.log(`Course with ID ${id} deleted successfully.`);
 };
 
 const filterCourses = async (title, category) => {
@@ -97,7 +96,6 @@ const getCategories = async () => {
     },
   });
   const categories = await response.json();
-  console.log(categories);
   return categories;
 };
 

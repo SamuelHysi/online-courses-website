@@ -1,4 +1,3 @@
-export const BASE_URL = "http://localhost:8080/api";
 import $ from "jquery";
 import "bootstrap";
 import "@fortawesome/fontawesome-free";

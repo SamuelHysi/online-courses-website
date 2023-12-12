@@ -2,9 +2,9 @@ package com.project.javawebapp.controllers;
 
 import com.project.javawebapp.dto.CategoryDTO;
 import com.project.javawebapp.dto.CourseDTO;
+import com.project.javawebapp.exceptions.CourseNotFoundException;
 import com.project.javawebapp.exceptions.CourseServiceException;
 import com.project.javawebapp.services.ICourseService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -19,78 +19,104 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 
-import java.io.IOException;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*")
 @RequestMapping("/api/courses")
 public class CourseController {
 
-    @Autowired
-    private ICourseService courseService;
+    private final ICourseService courseService;
+
+    public CourseController(ICourseService courseService) {
+        this.courseService = courseService;
+    }
 
     @PostMapping
-    public ResponseEntity<CourseDTO> createCourse(@RequestBody CourseDTO courseDTO) throws IOException, InterruptedException {
-        CourseDTO createdCourse = courseService.createCourse(courseDTO);
-        return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
+    public ResponseEntity<Object> createCourse(@RequestBody CourseDTO courseDTO) throws Exception {
+        try {
+            CourseDTO createdCourse = courseService.createCourse(courseDTO);
+            return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
+        } catch (CourseServiceException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @GetMapping
-    public ResponseEntity<List<CourseDTO>> getAllCourses() {
-        List<CourseDTO> courses = courseService.getAllCourses();
-        return new ResponseEntity<>(courses, HttpStatus.OK);
+    public ResponseEntity<Object> getAllCourses() {
+        try {
+            List<CourseDTO> courses = courseService.getAllCourses();
+            return new ResponseEntity<>(courses, HttpStatus.OK);
+        } catch (CourseServiceException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @GetMapping("/{courseId}")
-    public ResponseEntity<CourseDTO> getCourseById(@PathVariable Long courseId) {
+    public ResponseEntity<Object> getCourseById(@PathVariable Long courseId) {
         try {
             CourseDTO courseDTO = courseService.getCourseById(courseId);
             return new ResponseEntity<>(courseDTO, HttpStatus.OK);
-        } catch (CourseServiceException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (CourseNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        } catch (CourseServiceException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     @PutMapping("/{courseId}")
-    public ResponseEntity<CourseDTO> updateCourse(@PathVariable Long courseId, @RequestBody CourseDTO courseDTO) {
+    public ResponseEntity<Object> updateCourse(@PathVariable Long courseId, @RequestBody CourseDTO courseDTO) {
         try {
             CourseDTO updatedCourse = courseService.updateCourse(courseId, courseDTO);
             return new ResponseEntity<>(updatedCourse, HttpStatus.OK);
-        } catch (CourseServiceException | IOException | InterruptedException e) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } catch (CourseServiceException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (CourseNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
         }
     }
 
     @DeleteMapping("/{courseId}")
-    public ResponseEntity<Void> deleteCourse(@PathVariable Long courseId) {
-        courseService.deleteCourse(courseId);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    public ResponseEntity<Object> deleteCourse(@PathVariable Long courseId) {
+        try {
+            courseService.deleteCourse(courseId);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch (CourseNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        } catch (Exception ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<CourseDTO>> searchCourses(
+    public ResponseEntity<Object> searchCourses(
             @RequestParam(required = false) String title,
             @RequestParam(required = false) String categoryName
     ) {
-        List<CourseDTO> foundCourses = courseService.searchCourses(title, categoryName);
+        try {
+            List<CourseDTO> foundCourses = courseService.searchCourses(title, categoryName);
 
-        if (foundCourses.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.ok(foundCourses);
+            if (foundCourses.isEmpty()) {
+                return ResponseEntity.noContent().build();
+            } else {
+                return ResponseEntity.ok(foundCourses);
+            }
+        } catch (CourseServiceException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     @GetMapping("/categories")
-    public ResponseEntity<List<CategoryDTO>> getCategories() {
+    public ResponseEntity<Object> getCategories() {
+        try {
+            List<CategoryDTO> foundCategories = courseService.getAllCategories();
 
-        List<CategoryDTO> foundCategories = courseService.getAllCategories();
-
-        if (foundCategories.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.ok(foundCategories);
+            if (foundCategories.isEmpty()) {
+                return ResponseEntity.noContent().build();
+            } else {
+                return ResponseEntity.ok(foundCategories);
+            }
+        } catch (CourseServiceException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }
