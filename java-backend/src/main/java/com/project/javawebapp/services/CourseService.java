@@ -29,18 +29,17 @@ public class CourseService implements ICourseService {
     private final CourseMapper courseMapper;
 
     private final IpService ipService;
-
-    @Autowired
     private AuthenticationManager authenticationManager;
-    @Autowired
     private UserDetailsServiceImpl userDetailsService;
 
     @Autowired
-    public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, CourseMapper courseMapper, IpService ipService) {
+    public CourseService(CourseRepository courseRepository, CategoryRepository categoryRepository, CourseMapper courseMapper, IpService ipService, AuthenticationManager authenticationManager, UserDetailsServiceImpl userDetailsService) {
         this.courseRepository = courseRepository;
         this.categoryRepository = categoryRepository;
         this.courseMapper = courseMapper;
         this.ipService = ipService;
+        this.authenticationManager = authenticationManager;
+        this.userDetailsService = userDetailsService;
     }
 
     @Override
