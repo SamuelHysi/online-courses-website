@@ -1,0 +1,17 @@
+package com.project.javawebapp.repositories;
+
+import com.project.javawebapp.models.Course;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface CourseRepository extends JpaRepository<Course, Long> {
+
+    @Query("SELECT c FROM Course c JOIN c.category cat WHERE LOWER(c.title) " +
+            "LIKE LOWER(CONCAT('%', :title, '%')) AND LOWER(cat.name) " +
+            "LIKE LOWER(CONCAT('%', :categoryName, '%'))")
+    List<Course> getCoursesByTitleAndCategory(@Param("title") String title,
+                                              @Param("categoryName") String categoryName);
+}

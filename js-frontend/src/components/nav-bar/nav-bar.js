@@ -1,0 +1,85 @@
+import Router from "../../router";
+import LoginModal from "../modal/LoginModal";
+import LogoutModal from "../modal/LogoutModal";
+
+const userSession = JSON.parse(localStorage.getItem("userSession"));
+const NavBar = (root) => {
+  const navBar = document.createElement("nav");
+  navBar.innerHTML = `
+  <div>
+     <nav class="navbar navbar-light"> 
+        <a class="navbar-brand" href="#">
+          <img src="../../../public/online-course_symbol.png" width="30" height="30" class="d-inline-block align-top logo" alt="">
+         <p class="logo-text">Universal Courses</p>
+        </a>
+
+        <a class="nav-link" href="/" id="homeLink">Home</a>
+        <a class="nav-link" href="/courses" id="coursesLink">Courses</a>
+
+        <a class="login trigger-btn" id="openModalLink" data-toggle="modal" style="display: ${
+          !userSession ? "block" : "none"
+        }">
+          <p class="login-text">Login <i class="fa-regular fa-user"></i></p>
+        </a>
+
+        <a class="logout trigger-btn" id="openModal" data-toggle="modal" style="display: ${
+          userSession ? "block" : "none"
+        }">
+          <p class="logout-text">Logout <i class="fa-regular fa-user"></i></p>
+        </a>
+      </nav>
+    </div>
+  `;
+
+  root.appendChild(navBar);
+
+  const coursesLink = document.getElementById("coursesLink");
+
+  if (!userSession) {
+    coursesLink.style.display = "none";
+  } else {
+    coursesLink.style.display = "block";
+  }
+
+  document.body.appendChild(LoginModal());
+  document.body.appendChild(LogoutModal());
+
+  function initEventListeners() {
+    document
+    .getElementById("homeLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/";
+      history.pushState({}, "", path);
+      Router.router(path, root);
+    });
+
+  document
+    .getElementById("coursesLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const path = "/courses";
+      history.pushState({}, "", path);
+      Router.router(path, root);
+    });
+
+  document
+    .getElementById("openModalLink")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      $("#loginModal").modal("show");
+    });
+
+  document
+    .getElementById("openModal")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      $("#logoutModal").modal("show");
+    });
+  };
+
+  initEventListeners();
+  
+};
+
+export default NavBar;
